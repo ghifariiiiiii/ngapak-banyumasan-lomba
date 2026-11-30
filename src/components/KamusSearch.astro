@@ -1,0 +1,154 @@
+---
+import kamusData from '../data/kamus.json';
+
+const levels = ['semua', 'dasar', 'menengah', 'gaul'];
+const levelLabels: Record<string, string> = {
+  semua: 'Semua Tingkat',
+  dasar: 'Dasar',
+  menengah: 'Menengah',
+  gaul: 'Akrab / Gaul',
+};
+---
+
+<div>
+  <!-- Search & Level Filter -->
+  <div class="flex flex-col gap-4 rounded-2xl border border-sandstone bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative flex-1">
+      <svg
+        class="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-river-stone"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        id="kamus-search-input"
+        type="search"
+        placeholder="Cari kata Ngapak atau Bahasa Indonesia (misal: kencot, inyong, duduk)..."
+        class="min-h-[48px] w-full rounded-full border border-sandstone bg-rice-paper py-2.5 pr-4 pl-12 text-sm text-charcoal placeholder:text-river-stone/70 focus:border-primary focus:outline-none"
+        aria-label="Cari kosakata Ngapak"
+      />
+    </div>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tingkat kosakata">
+      {
+        levels.map((lvl, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'kamus-level-btn min-h-[42px] rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-primary bg-primary text-surface'
+                : 'border-sandstone bg-rice-paper text-river-stone hover:border-primary/50 hover:text-primary',
+            ]}
+            data-level={lvl}
+          >
+            {levelLabels[lvl]}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Count -->
+  <p id="kamus-result-count" class="mt-4 text-xs font-medium text-river-stone">
+    Menampilkan {kamusData.length} kosakata
+  </p>
+
+  <!-- Empty State -->
+  <div
+    id="kamus-empty-state"
+    class="mt-6 hidden rounded-2xl border border-dashed border-sandstone bg-surface p-10 text-center"
+  >
+    <p class="font-display text-xl font-bold text-charcoal">Ora ketemu, lur!</p>
+    <p class="mt-2 text-sm text-river-stone">
+      Coba ketik kata lain seperti <em>inyong</em>, <em>cablaka</em>, atau <em>mendoan</em>.
+    </p>
+  </div>
+
+  <!-- Dictionary Grid -->
+  <div id="kamus-grid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      kamusData.map((entry) => (
+        <article
+          class="kamus-card flex flex-col justify-between rounded-2xl border border-sandstone bg-surface p-5 transition-colors hover:border-primary/40"
+          data-search={`${entry.kata} ${entry.arti} ${entry.contohNgapak} ${entry.contohIndo}`.toLowerCase()}
+          data-level={entry.tingkat}
+        >
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-display text-xl font-bold text-primary">{entry.kata}</h3>
+                <p class="text-xs text-river-stone italic">/{entry.pelafalan}/ • {entry.kelasKata}</p>
+              </div>
+              <span class="rounded-full bg-rice-paper px-2.5 py-0.5 text-[11px] font-semibold text-secondary border border-sandstone">
+                {entry.tingkat}
+              </span>
+            </div>
+
+            <p class="mt-3 text-base font-bold text-charcoal">
+              {entry.arti}
+            </p>
+          </div>
+
+          <div class="mt-4 rounded-xl bg-rice-paper p-3 text-xs leading-relaxed">
+            <p class="font-semibold text-charcoal">"{entry.contohNgapak}"</p>
+            <p class="mt-1 text-river-stone">{entry.contohIndo}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('kamus-search-input') as HTMLInputElement | null;
+  const levelBtns = document.querySelectorAll('.kamus-level-btn');
+  const cards = document.querySelectorAll('.kamus-card');
+  const countEl = document.getElementById('kamus-result-count');
+  const emptyEl = document.getElementById('kamus-empty-state');
+
+  let currentLevel = 'semua';
+
+  function filterKamus() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const text = card.getAttribute('data-search') || '';
+      const lvl = card.getAttribute('data-level') || '';
+      const matchesQuery = !query || text.includes(query);
+      const matchesLevel = currentLevel === 'semua' || lvl === currentLevel;
+
+      if (matchesQuery && matchesLevel) {
+        card.classList.remove('hidden');
+        visibleCount++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (countEl) countEl.textContent = `Menampilkan ${visibleCount} kosakata`;
+    if (emptyEl) emptyEl.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  searchInput?.addEventListener('input', filterKamus);
+
+  levelBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentLevel = btn.getAttribute('data-level') || 'semua';
+
+      levelBtns.forEach((b) => {
+        b.classList.remove('border-primary', 'bg-primary', 'text-surface');
+        b.classList.add('border-sandstone', 'bg-rice-paper', 'text-river-stone');
+      });
+      btn.classList.remove('border-sandstone', 'bg-rice-paper', 'text-river-stone');
+      btn.classList.add('border-primary', 'bg-primary', 'text-surface');
+
+      filterKamus();
+    });
+  });
+</script>

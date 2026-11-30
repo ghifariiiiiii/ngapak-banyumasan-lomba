@@ -1,0 +1,115 @@
+---
+export interface WisataItem {
+  id: string;
+  slug: string;
+  nama: string;
+  kategori: string;
+  urutanAlur: number;
+  zonaAlur: string;
+  lokasi: string;
+  koordinat: { lat: number; lng: number };
+  jamBuka: string;
+  tiketEstimasi: string;
+  durasiKunjunganJam: number;
+  ringkasan: string;
+  deskripsi: string;
+  dayaTarik: string[];
+  tipsKunjungan: string;
+  image: string;
+  imageAlt: string;
+  imageCredit: string;
+}
+
+interface Props {
+  item: WisataItem;
+}
+
+const { item } = Astro.props;
+
+const categoryLabels: Record<string, string> = {
+  alam: 'Wisata Alam',
+  sejarah: 'Sejarah',
+  'ikon-kota': 'Ikon Kota',
+};
+---
+
+<article
+  class="wisata-card group flex flex-col overflow-hidden rounded-2xl border border-sandstone bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated"
+  data-kategori={item.kategori}
+>
+  <div class="relative aspect-[16/10] w-full overflow-hidden bg-sandstone/40">
+    <img
+      src={item.image}
+      alt={item.imageAlt}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+      onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+    />
+    <div class="hidden flex h-full w-full flex-col items-center justify-center bg-primary/10 p-6 text-center">
+      <svg class="h-10 w-10 text-primary/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+      </svg>
+      <span class="mt-2 font-display text-base font-semibold text-primary">{item.nama}</span>
+    </div>
+    <span class="absolute top-3 left-3 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-surface">
+      {categoryLabels[item.kategori] || item.kategori}
+    </span>
+    <span class="absolute top-3 right-3 rounded-full bg-surface/95 px-3 py-1 text-xs font-semibold text-charcoal backdrop-blur-xs">
+      {item.tiketEstimasi}
+    </span>
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between p-6">
+    <div>
+      <p class="text-xs font-semibold text-secondary">
+        Alur #{item.urutanAlur} • {item.zonaAlur}
+      </p>
+      <h2 class="mt-1.5 font-display text-2xl font-bold text-charcoal">
+        {item.nama}
+      </h2>
+      <p class="mt-2.5 text-sm leading-relaxed text-charcoal/90">
+        {item.deskripsi}
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-river-stone">
+        <span><strong>Buka:</strong> {item.jamBuka}</span>
+        <span><strong>Estimasi:</strong> {item.durasiKunjunganJam} jam</span>
+      </div>
+
+      <div class="mt-4 rounded-xl border border-sandstone bg-rice-paper p-3.5">
+        <p class="text-xs font-bold tracking-wide text-primary uppercase">Tips Kunjungan</p>
+        <p class="mt-1 text-xs leading-relaxed text-river-stone">{item.tipsKunjungan}</p>
+      </div>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-2.5 border-t border-sandstone/70 pt-4">
+      <button
+        type="button"
+        class="focus-map-btn inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full border border-primary/30 bg-rice-paper px-4 py-2 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/5 cursor-pointer"
+        data-id={item.id}
+        data-lat={item.koordinat.lat}
+        data-lng={item.koordinat.lng}
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+        <span>Lihat di Peta</span>
+      </button>
+
+      <button
+        type="button"
+        class="add-wisata-itinerary inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-primary-light cursor-pointer"
+        data-id={item.id}
+        data-nama={item.nama}
+        data-lokasi={item.zonaAlur}
+        data-durasi={item.durasiKunjunganJam}
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Tambah Itinerary</span>
+      </button>
+    </div>
+  </div>
+</article>

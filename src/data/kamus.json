@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "kata": "Inyong / Nyong",
+    "pelafalan": "in-yong",
+    "arti": "Saya / Aku",
+    "kelasKata": "Pronomina",
+    "contohNgapak": "Inyong arep lunga maring Baturraden.",
+    "contohIndo": "Saya mau pergi ke Baturraden.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 2,
+    "kata": "Rika",
+    "pelafalan": "ri-ka",
+    "arti": "Kamu / Anda (sopan-akrab)",
+    "kelasKata": "Pronomina",
+    "contohNgapak": "Rika wis mangan apa durung?",
+    "contohIndo": "Kamu sudah makan atau belum?",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 3,
+    "kata": "Kepriwe / Priwe",
+    "pelafalan": "ke-pri-we",
+    "arti": "Bagaimana",
+    "kelasKata": "Kata Tanya",
+    "contohNgapak": "Kepriwe kabare, lur?",
+    "contohIndo": "Bagaimana kabarnya, kawan?",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 4,
+    "kata": "Kencot",
+    "pelafalan": "ken-cot",
+    "arti": "Lapar",
+    "kelasKata": "Adjektiva",
+    "contohNgapak": "Wetenge inyong wis kencot banget.",
+    "contohIndo": "Perut saya sudah lapar sekali.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 5,
+    "kata": "Madang",
+    "pelafalan": "ma-dang",
+    "arti": "Makan",
+    "kelasKata": "Verba",
+    "contohNgapak": "Ayo madang sroto Sokaraja dhisit.",
+    "contohIndo": "Ayo makan soto Sokaraja dulu.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 6,
+    "kata": "Ngeneh",
+    "pelafalan": "nge-neh",
+    "arti": "Ke sini",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Ngeneh, njagong bareng nang kene.",
+    "contohIndo": "Ke sini, duduk bareng di sini.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 7,
+    "kata": "Njagong",
+    "pelafalan": "nja-gong",
+    "arti": "Duduk",
+    "kelasKata": "Verba",
+    "contohNgapak": "Monggo njagong sing kepenak.",
+    "contohIndo": "Silakan duduk yang nyaman.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 8,
+    "kata": "Maring",
+    "pelafalan": "ma-ring",
+    "arti": "Ke (arah tujuan)",
+    "kelasKata": "Preposisi",
+    "contohNgapak": "Sesuk arep dolan maring Curug Cipendok.",
+    "contohIndo": "Besok mau main ke Curug Cipendok.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 9,
+    "kata": "Pisan",
+    "pelafalan": "pi-san",
+    "arti": "Sekali / Banget / Sungguh",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Mendoane enak pisan!",
+    "contohIndo": "Mendoannya enak sekali!",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 10,
+    "kata": "Ora",
+    "pelafalan": "o-ra",
+    "arti": "Tidak",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Ora ngapak ora kepenak.",
+    "contohIndo": "Tidak ngapak tidak enak.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 11,
+    "kata": "Kepenak",
+    "pelafalan": "ke-pe-nak",
+    "arti": "Enak / Nyaman",
+    "kelasKata": "Adjektiva",
+    "contohNgapak": "Hawane nang Baturraden kepenak banget.",
+    "contohIndo": "Udaranya di Baturraden nyaman sekali.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 12,
+    "kata": "Dolan",
+    "pelafalan": "do-lan",
+    "arti": "Main / Jalan-jalan",
+    "kelasKata": "Verba",
+    "contohNgapak": "Sore kiye dolan maring Menara Teratai, yuk.",
+    "contohIndo": "Sore ini jalan-jalan ke Menara Teratai, yuk.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 13,
+    "kata": "Kiye",
+    "pelafalan": "ki-ye",
+    "arti": "Ini",
+    "kelasKata": "Pronomina",
+    "contohNgapak": "Kiye jenenge getuk goreng Sokaraja.",
+    "contohIndo": "Ini namanya getuk goreng Sokaraja.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 14,
+    "kata": "Kuwi / Kuwe",
+    "pelafalan": "ku-we",
+    "arti": "Itu",
+    "kelasKata": "Pronomina",
+    "contohNgapak": "Gedung kuwe Museum BRI Purwokerto.",
+    "contohIndo": "Gedung itu Museum BRI Purwokerto.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 15,
+    "kata": "Gagean",
+    "pelafalan": "ga-ge-an",
+    "arti": "Cepatlah / Buruan",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Gagean mangkat, mengko selak udan.",
+    "contohIndo": "Buruan berangkat, nanti keburu hujan.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 16,
+    "kata": "Mbokmenawa",
+    "pelafalan": "mbok-me-na-wa",
+    "arti": "Barangkali / Mungkin",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Mbokmenawa mengko sore ana pertunjukan ebeg.",
+    "contohIndo": "Mungkin nanti sore ada pertunjukan ebeg.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 17,
+    "kata": "Cablaka",
+    "pelafalan": "cab-la-ka",
+    "arti": "Blak-blakan / Jujur apa adanya",
+    "kelasKata": "Adjektiva",
+    "contohNgapak": "Wong Banyumas kuwe terkenal cablaka.",
+    "contohIndo": "Orang Banyumas itu terkenal blak-blakan.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 18,
+    "kata": "Bae",
+    "pelafalan": "ba-e",
+    "arti": "Saja",
+    "kelasKata": "Partikel",
+    "contohNgapak": "Tuku mendoan limang ewu bae.",
+    "contohIndo": "Beli mendoan lima ribu saja.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 19,
+    "kata": "Ndisit / Dhisit",
+    "pelafalan": "ndi-sit",
+    "arti": "Dulu / Terlebih dahulu",
+    "kelasKata": "Adverbia",
+    "contohNgapak": "Ngombe dawet ayu ndisit ben seger.",
+    "contohIndo": "Minum dawet ayu dulu biar segar.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 20,
+    "kata": "Mlaku",
+    "pelafalan": "mla-ku",
+    "arti": "Berjalan kaki",
+    "kelasKata": "Verba",
+    "contohNgapak": "Enake mlaku-mlaku nang Kota Lama Banyumas.",
+    "contohIndo": "Enaknya jalan-jalan kaki di Kota Lama Banyumas.",
+    "tingkat": "dasar"
+  },
+  {
+    "id": 21,
+    "kata": "Gendu-gendu rasa",
+    "pelafalan": "gen-du gen-du ra-sa",
+    "arti": "Berbincang santai / Curhat bersama",
+    "kelasKata": "Frasa",
+    "contohNgapak": "Sore-sore enake gendu-gendu rasa karo ngopi.",
+    "contohIndo": "Sore-sore enaknya ngobrol santai sambil ngopi.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 22,
+    "kata": "Nggolet",
+    "pelafalan": "nggo-let",
+    "arti": "Mencari",
+    "kelasKata": "Verba",
+    "contohNgapak": "Ayo nggolet oleh-oleh nang Sawangan.",
+    "contohIndo": "Ayo mencari oleh-oleh di Sawangan.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 23,
+    "kata": "Biyung",
+    "pelafalan": "bi-yung",
+    "arti": "Ibu / Emak",
+    "kelasKata": "Nomina",
+    "contohNgapak": "Biyung lagi gawe sambel kecap.",
+    "contohIndo": "Ibu sedang membuat sambal kecap.",
+    "tingkat": "menengah"
+  },
+  {
+    "id": 24,
+    "kata": "Sedulur / Lur",
+    "pelafalan": "se-du-lur",
+    "arti": "Saudara / Kawan akrab",
+    "kelasKata": "Nomina",
+    "contohNgapak": "Sugeng rawuh nang Banyumas, sedulur!",
+    "contohIndo": "Selamat datang di Banyumas, kawan!",
+    "tingkat": "gaul"
+  },
+  {
+    "id": 25,
+    "kata": "Mendo",
+    "pelafalan": "men-do",
+    "arti": "Setengah matang / Lembek",
+    "kelasKata": "Adjektiva",
+    "contohNgapak": "Tempe digoreng mendo dadi mendoan.",
+    "contohIndo": "Tempe digoreng setengah matang jadi mendoan.",
+    "tingkat": "dasar"
+  }
+]

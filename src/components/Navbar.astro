@@ -1,0 +1,146 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Beranda' },
+  { href: '/budaya', label: 'Budaya' },
+  { href: '/kuliner', label: 'Kuliner' },
+  { href: '/wisata', label: 'Wisata' },
+  { href: '/itinerary', label: 'Itinerary' },
+  { href: '/kamus', label: 'Kamus' },
+  { href: '/kuis', label: 'Kuis' },
+  { href: '/referensi', label: 'Referensi' },
+];
+
+function isActive(href: string, current: string) {
+  if (href === '/') return current === '/';
+  return current.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-sandstone bg-rice-paper/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    >
+      <span
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-display text-lg font-bold text-rice-paper transition-transform duration-200 group-hover:scale-105"
+        aria-hidden="true"
+      >
+        NP
+      </span>
+      <div class="flex flex-col">
+        <span class="font-display text-xl font-bold leading-tight text-primary">
+          Ngapak Pisan
+        </span>
+        <span class="text-[11px] font-medium tracking-wider text-river-stone uppercase">
+          Slamet — Serayu
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navigasi Utama" class="hidden items-center gap-1 lg:flex">
+      {
+        navLinks.map((link) => {
+          const active = isActive(link.href, currentPath);
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                'rounded-full px-3.5 py-2 text-sm font-semibold transition-colors duration-200',
+                active
+                  ? 'bg-primary text-surface'
+                  : 'text-charcoal hover:bg-sandstone/60 hover:text-primary',
+              ]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-full border border-sandstone bg-surface text-charcoal transition-colors hover:border-primary hover:text-primary lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Buka menu navigasi"
+    >
+      <svg
+        id="icon-hamburger"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="icon-close"
+        class="hidden h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav
+    id="mobile-menu"
+    aria-label="Navigasi Mobile"
+    class="hidden border-t border-sandstone bg-surface px-4 py-4 lg:hidden"
+  >
+    <ul class="grid grid-cols-2 gap-2">
+      {
+        navLinks.map((link) => {
+          const active = isActive(link.href, currentPath);
+          return (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'flex min-h-[44px] items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors',
+                  active
+                    ? 'bg-primary text-surface'
+                    : 'bg-rice-paper text-charcoal hover:bg-sandstone/70 hover:text-primary',
+                ]}
+                aria-current={active ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconHamburger = document.getElementById('icon-hamburger');
+  const iconClose = document.getElementById('icon-close');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+    toggleBtn.setAttribute('aria-label', isExpanded ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+    mobileMenu?.classList.toggle('hidden');
+    iconHamburger?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>

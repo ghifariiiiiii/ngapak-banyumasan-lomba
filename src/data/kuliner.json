@@ -1,0 +1,156 @@
+[
+  {
+    "id": "mendoan",
+    "slug": "tempe-mendoan",
+    "nama": "Tempe Mendoan",
+    "asalDaerah": "Seluruh Banyumas & Purwokerto",
+    "kisaranHarga": "Rp2.000 - Rp5.000 / potong",
+    "ringkasan": "Tempe khusus berlembar tipis yang dibalut adonan tepung berbumbu daun bawang dan digoreng setengah matang ('mendo').",
+    "ciriKhas": "Tekstur luar hangat lembut tidak renyah kering, aroma ketumbar dan daun bawang kuat, disajikan dengan kecap rawit atau cabai rawit utuh.",
+    "deskripsi": "Kata 'mendoan' berasal dari istilah Banyumasan 'mendo' yang berarti setengah matang atau lembek. Menggunakan tempe khusus yang dibungkus daun pisang per lembar tipis, adonan tepung beras dan terigu dibumbui bawang putih, ketumbar, kunyit, serta irisan daun bawang melimpah. Mendoan paling nikmat disantap selagi mengepul hangat, baik di pinggir jalan Purwokerto maupun di sejuknya Baturraden.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Kawasan Sawangan (Sentra Oleh-Oleh)",
+        "alamat": "Jl. Jenderal Soedirman, Sawangan, Purwokerto Barat",
+        "jamBuka": "08.00 - 21.00 WIB"
+      },
+      {
+        "nama": "Warung Mendoan Lokawisata Baturraden",
+        "alamat": "Kawasan Wisata Baturraden, Banyumas",
+        "jamBuka": "07.00 - 17.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.4239,
+      "lng": 109.2225
+    },
+    "image": "/images/kuliner/mendoan.webp",
+    "imageAlt": "Tempe Mendoan hangat khas Banyumas dengan sambal kecap rawit",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "soto-sokaraja",
+    "slug": "soto-sokaraja-sroto",
+    "nama": "Soto Sokaraja (Sroto)",
+    "asalDaerah": "Kecamatan Sokaraja, Banyumas",
+    "kisaranHarga": "Rp20.000 - Rp35.000 / porsi",
+    "ringkasan": "Sroto khas Banyumas yang memadukan kuah kaldu gurih dengan sambal kacang legit, ketupat, dan kerupuk cantir warna-warni.",
+    "ciriKhas": "Menggunakan ketupat (bukan nasi), sambal kacang kental yang diaduk ke dalam kuah, taoge pendek, soun, dan remahan kerupuk mireng/cantir.",
+    "deskripsi": "Di Banyumas, soto akrab disebut 'sroto'. Sroto Sokaraja punya racikan unik yang membedakannya dari soto daerah lain di Jawa: kehadiran sambal kacang tanah halus yang memberi rasa gurih-manis-pedas saat menyatu dengan kaldu daging sapi atau ayam kampung. Taburan kerupuk cantir merah-putih berbahan singkong menambah sensasi renyah di setiap suapan.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Soto Lama H. Suradi",
+        "alamat": "Jl. Jenderal Soedirman No. 55, Sokaraja",
+        "jamBuka": "08.00 - 20.00 WIB"
+      },
+      {
+        "nama": "Soto Sutri Sokaraja",
+        "alamat": "Jl. Pramuka No. 09, Sokaraja Kulon",
+        "jamBuka": "08.00 - 20.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.4567,
+      "lng": 109.2931
+    },
+    "image": "/images/kuliner/soto-sokaraja.webp",
+    "imageAlt": "Semangkuk Soto Sokaraja dengan ketupat, sambal kacang, dan kerupuk warna-warni",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
+    "id": "getuk-goreng",
+    "slug": "getuk-goreng-sokaraja",
+    "nama": "Getuk Goreng Sokaraja",
+    "asalDaerah": "Kecamatan Sokaraja, Banyumas",
+    "kisaranHarga": "Rp20.000 - Rp40.000 / besek",
+    "ringkasan": "Olahan singkong tumbuk bercampur gula kelapa khas Banyumas yang digoreng hingga karamel manis di luar dan lembut di dalam.",
+    "ciriKhas": "Rasa manis legit gula jawa asli, tekstur luar sedikit garing kecokelatan dan bagian dalam pulen, dikemas tradisional dalam besek bambu.",
+    "deskripsi": "Getuk Goreng Sokaraja lahir secara tidak sengaja pada tahun 1918 dari kreativitas Sanpirngad, seorang penjual nasi rames dan getuk keliling di Sokaraja. Agar getuk basah yang tidak habis terjual tetap awet, ia menggorengnya—dan ternyata rasanya justru jauh lebih nikmat. Kini, deretan toko getuk goreng di sepanjang jalan utama Sokaraja menjadi ikon oleh-oleh wajib saat melintasi Banyumas.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Getuk Goreng Asli H. Tohirin",
+        "alamat": "Jl. Jenderal Soedirman No. 151, Sokaraja",
+        "jamBuka": "07.00 - 21.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.4552,
+      "lng": 109.2948
+    },
+    "image": "/images/kuliner/getuk-goreng.webp",
+    "imageAlt": "Getuk Goreng Sokaraja berwarna cokelat keemasan dalam kemasan besek",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
+    "id": "nopia-mino",
+    "slug": "nopia-dan-mino",
+    "nama": "Nopia dan Mino",
+    "asalDaerah": "Kecamatan Banyumas (Desa Pekunden)",
+    "kisaranHarga": "Rp15.000 - Rp30.000 / bungkus",
+    "ringkasan": "Kue panggang berkulit renyah dengan rongga berisi gula merah aromatik, dipanggang di dinding gentong tanah liat.",
+    "ciriKhas": "Kulit luar putih-kecokelatan yang garing, isian gula jawa beraroma bawang merah goreng, cokelat, atau durian; versi mungilnya disebut Mino (Mini Nopia).",
+    "deskripsi": "Nopia adalah bukti akulturasi kuliner Tionghoa-Jawa yang telah mengakar di Banyumas sejak akhir abad ke-19. Adonan tepung terigu berisi gula merah ditempelkan di bagian dalam tungku gentong tanah liat (pawon) yang dipanaskan dengan kayu bakar. Proses panggang tradisional ini membuat kulitnya menggelembung renyah sekaligus memunculkan aroma smokey yang khas.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Kampung Nopia Mino Desa Pekunden",
+        "alamat": "Desa Pekunden, Kecamatan Banyumas",
+        "jamBuka": "08.00 - 17.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.5194,
+      "lng": 109.2977
+    },
+    "image": "/images/kuliner/nopia-mino.webp",
+    "imageAlt": "Kue Nopia dan Mino khas Banyumas dengan isian gula merah",
+    "imageCredit": "Wikimedia Commons (CC BY 4.0)"
+  },
+  {
+    "id": "keripik-tempe",
+    "slug": "keripik-tempe-purwokerto",
+    "nama": "Keripik Tempe Purwokerto",
+    "asalDaerah": "Sawangan, Purwokerto Barat",
+    "kisaranHarga": "Rp15.000 - Rp35.000 / bungkus",
+    "ringkasan": "Versi renyah tahan lama dari tempe tipis Banyumas, digoreng kering dengan balutan tepung berbumbu ketumbar.",
+    "ciriKhas": "Irisan tempe sangat tipis, balutan tepung tipis renyah tidak berminyak, rasa gurih bawang putih dan ketumbar yang kuat.",
+    "deskripsi": "Jika mendoan dinikmati hangat seketika, Keripik Tempe Purwokerto adalah cara membawa pulang cita rasa tempe Banyumas ke mana pun. Kawasan Sawangan di Purwokerto Barat telah lama dikenal sebagai pusat oleh-oleh keripik tempe yang menggoreng langsung di tempat, sehingga pengunjung bisa mencicipi kerenyahan keripik yang baru diangkat dari wajan.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Sentra Keripik Tempe Sawangan",
+        "alamat": "Jl. Jenderal Soedirman, Sawangan, Purwokerto Barat",
+        "jamBuka": "08.00 - 21.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.4238,
+      "lng": 109.222
+    },
+    "image": "/images/kuliner/keripik-tempe.webp",
+    "imageAlt": "Keripik Tempe tipis dan renyah khas Sawangan Purwokerto",
+    "imageCredit": "Wikimedia Commons (CC0 Public Domain)"
+  },
+  {
+    "id": "dawet-ayu",
+    "slug": "dawet-ayu-banyumas",
+    "nama": "Dawet Ayu",
+    "asalDaerah": "Banyumas & Eks-Karesidenan Banyumas",
+    "kisaranHarga": "Rp5.000 - Rp10.000 / gelas",
+    "ringkasan": "Minuman segar berbahan cendol tepung beras berwarna hijau pandan, santan gurih, dan sirup gula kelapa murni.",
+    "ciriKhas": "Aroma pandan alami, manis gula aren/kelapa tanpa pemanis buatan, sering dijajakan dengan pikulan bergambar tokoh wayang Semar dan Gareng.",
+    "deskripsi": "Sangat mudah ditemui di sudut jalan Purwokerto hingga kawasan Kota Lama Banyumas, Dawet Ayu menjadi pelepas dahaga terbaik setelah berkeliling di bawah terik matahari. Perpaduan kenyalnya cendol tepung beras, gurihnya santan segar, legitnya juruh (sirup gula kelapa), serta potongan nangka menciptakan rasa manis yang menyejukkan.",
+    "rekomendasiTempat": [
+      {
+        "nama": "Penjual Dawet Ayu Kawasan Alun-Alun Purwokerto",
+        "alamat": "Sekitar Alun-Alun Purwokerto",
+        "jamBuka": "10.00 - 17.00 WIB"
+      }
+    ],
+    "koordinat": {
+      "lat": -7.4245,
+      "lng": 109.2302
+    },
+    "image": "/images/kuliner/dawet-ayu.webp",
+    "imageAlt": "Segelas es Dawet Ayu segar dengan cendol hijau, santan, dan gula merah",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  }
+]

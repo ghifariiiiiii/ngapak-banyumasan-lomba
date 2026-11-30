@@ -1,0 +1,218 @@
+[
+  {
+    "id": "lokawisata-baturraden",
+    "slug": "lokawisata-baturraden",
+    "nama": "Lokawisata Baturraden & Pancuran Pitu",
+    "kategori": "alam",
+    "urutanAlur": 1,
+    "zonaAlur": "Lereng Gunung Slamet",
+    "lokasi": "Desa Karangmangu, Kecamatan Baturraden, Banyumas",
+    "koordinat": {
+      "lat": -7.3125,
+      "lng": 109.2289
+    },
+    "jamBuka": "07.00 - 15.30 WIB",
+    "tiketEstimasi": "Rp20.000 - Rp25.000",
+    "durasiKunjunganJam": 3,
+    "ringkasan": "Destinasi legendaris di lereng selatan Gunung Slamet dengan udara sejuk, air terjun, dan pemandian air panas belerang Pancuran Pitu serta Pancuran Telu.",
+    "deskripsi": "Berada di ketinggian sekitar 640 mdpl di kaki Gunung Slamet, Lokawisata Baturraden adalah gerbang utama wisata alam Banyumas. Pengunjung bisa menikmati gemericik Curug Gumawang, jembatan gantung berlatar perbukitan hijau, hingga berjalan menuju Pancuran Telu dan Pancuran Pitu—sumber mata air panas alami mengandung belerang yang dipercaya menyegarkan tubuh.",
+    "dayaTarik": [
+      "Pemandian air panas belerang alami Pancuran Pitu & Pancuran Telu",
+      "Udara pegunungan sejuk dengan latar langsung Gunung Slamet",
+      "Kuliner khas sate kelinci dan mendoan hangat di sekitar kawasan"
+    ],
+    "tipsKunjungan": "Datang sebelum pukul 09.00 WIB agar kabut belum turun dan suasana masih lengang. Bawa jaket tipis serta pakaian ganti jika ingin berendam air panas.",
+    "image": "/images/wisata/lokawisata-baturraden.webp",
+    "imageAlt": "Pemandangan hijau dan air terjun di Lokawisata Baturraden, Banyumas",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "kebun-raya-baturraden",
+    "slug": "kebun-raya-baturraden",
+    "nama": "Kebun Raya Baturraden",
+    "kategori": "alam",
+    "urutanAlur": 2,
+    "zonaAlur": "Baturraden",
+    "lokasi": "Jl. Pancuran Tujuh - Wanawisata Baturraden, Kemutug Lor",
+    "koordinat": {
+      "lat": -7.3046,
+      "lng": 109.2319
+    },
+    "jamBuka": "08.00 - 16.00 WIB",
+    "tiketEstimasi": "Rp20.000 - Rp25.000",
+    "durasiKunjunganJam": 2.5,
+    "ringkasan": "Kawasan konservasi flora pegunungan Jawa seluas 143,5 hektare dengan koleksi anggrek langka, taman paku-pakuan, dan hutan pinus yang asri.",
+    "deskripsi": "Diresmikan pada tahun 2015, Kebun Raya Baturraden memadukan fungsi konservasi, penelitian, dan wisata edukasi di tengah hutan pegunungan lereng Slamet. Jalur pejalan kaki yang tertata rapi memudahkan pengunjung menjelajahi Rumah Kaca Anggrek, Taman Obat, hingga jembatan pandang di antara pepohonan damar dan pinus.",
+    "dayaTarik": [
+      "Koleksi ratusan spesies anggrek hutan dan tanaman khas pegunungan Jawa",
+      "Spot foto hutan pinus dan taman tematik yang tenang",
+      "Cocok untuk wisata keluarga maupun piknik santai"
+    ],
+    "tipsKunjungan": "Gunakan sepatu berjalan yang nyaman karena area kebun raya cukup luas dan berkontur naik-turun.",
+    "image": "/images/wisata/kebun-raya-baturraden.webp",
+    "imageAlt": "Taman botani dan pepohonan hijau di Kebun Raya Baturraden",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "telaga-sunyi",
+    "slug": "telaga-sunyi-baturraden",
+    "nama": "Telaga Sunyi",
+    "kategori": "alam",
+    "urutanAlur": 3,
+    "zonaAlur": "Baturraden",
+    "lokasi": "Desa Limpakuwus, Kecamatan Sumbang, Banyumas",
+    "koordinat": {
+      "lat": -7.3061,
+      "lng": 109.2439
+    },
+    "jamBuka": "07.00 - 17.00 WIB",
+    "tiketEstimasi": "Rp15.000",
+    "durasiKunjunganJam": 1.5,
+    "ringkasan": "Mata air sebening kaca berwarna biru kehijauan yang tersembunyi di tengah rimbunnya hutan Baturraden.",
+    "deskripsi": "Sesuai namanya, Telaga Sunyi menawarkan ketenangan jauh dari hiruk pikuk kota. Airnya yang bersumber langsung dari lereng Gunung Slamet begitu jernih hingga bebatuan di dasar telaga terlihat jelas dari permukaan. Suara gemericik air terjun kecil dan nyanyian serangga hutan menjadikannya tempat favorit untuk melepas penat.",
+    "dayaTarik": [
+      "Air mata air super jernih dan sejuk alami",
+      "Suasana hutan yang hening dan teduh",
+      "Jaraknya hanya sekitar 10 menit dari Lokawisata Baturraden"
+    ],
+    "tipsKunjungan": "Tetap waspada terhadap kedalaman air (sekitar 4-5 meter di titik tertentu) dan patuhi batas aman berenang dari pengelola.",
+    "image": "/images/wisata/telaga-sunyi.webp",
+    "imageAlt": "Air jernih kebiruan di Telaga Sunyi Baturraden yang dikelilingi pepohonan",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "curug-gomblang",
+    "slug": "curug-gomblang",
+    "nama": "Curug Gomblang",
+    "kategori": "alam",
+    "urutanAlur": 4,
+    "zonaAlur": "Lereng Barat Baturraden",
+    "lokasi": "Desa Kalisalak, Kecamatan Kedungbanteng, Banyumas",
+    "koordinat": {
+      "lat": -7.3267,
+      "lng": 109.1869
+    },
+    "jamBuka": "08.00 - 16.00 WIB",
+    "tiketEstimasi": "Rp10.000",
+    "durasiKunjunganJam": 2,
+    "ringkasan": "Air terjun setinggi sekitar 50 meter yang ramah akses dengan latar hutan hijau dan gardu pandang.",
+    "deskripsi": "Curug Gomblang menjadi alternatif favorit bagi wisatawan yang ingin menikmati air terjun megah tanpa jalur trekking yang terlalu ekstrem. Dari area parkir, pengunjung hanya perlu berjalan kaki sekitar 10 menit menyusuri jalan setapak yang sudah ditata untuk disambut semburan kabut air terjun yang menyegarkan.",
+    "dayaTarik": [
+      "Akses jalan setapak yang relatif mudah dan ramah keluarga",
+      "Debit air deras dengan kolam alami di bawahnya",
+      "Tersedia area berkemah dan warung kopi lokal"
+    ],
+    "tipsKunjungan": "Hindari berkunjung saat hujan deras karena debit air meningkat dan jalur batu bisa menjadi licin.",
+    "image": "/images/wisata/curug-gomblang.webp",
+    "imageAlt": "Air terjun Curug Gomblang di Kedungbanteng, Banyumas",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "curug-cipendok",
+    "slug": "curug-cipendok",
+    "nama": "Curug Cipendok",
+    "kategori": "alam",
+    "urutanAlur": 5,
+    "zonaAlur": "Lereng Barat Slamet (Cilongok)",
+    "lokasi": "Desa Karangtengah, Kecamatan Cilongok, Banyumas",
+    "koordinat": {
+      "lat": -7.3389,
+      "lng": 109.1394
+    },
+    "jamBuka": "07.00 - 16.00 WIB",
+    "tiketEstimasi": "Rp12.500",
+    "durasiKunjunganJam": 2.5,
+    "ringkasan": "Air terjun megah setinggi 92 meter di kawasan hutan lindung Cilongok yang masih menjadi habitat alami Elang Jawa.",
+    "deskripsi": "Berjarak sekitar 25 km di sebelah barat Purwokerto, Curug Cipendok adalah salah satu air terjun tertinggi dan paling alami di Banyumas. Dikelilingi hutan lindung Perhutani yang rimbun, kawasan ini terkenal sejuk dan masih asri—bahkan sesekali pengunjung beruntung dapat melihat satwa langka seperti Elang Jawa atau rek-rekan di kanopi hutan.",
+    "dayaTarik": [
+      "Tinggi air terjun mencapai 92 meter dengan kabut air yang dramatis",
+      "Lingkungan hutan lindung yang terjaga dan sejuk",
+      "Dekat dengan Telaga Pucung untuk wisata alam tambahan"
+    ],
+    "tipsKunjungan": "Pastikan kondisi rem kendaraan prima karena rute menuju Cilongok memiliki beberapa tanjakan dan kelokan.",
+    "image": "/images/wisata/curug-cipendok.webp",
+    "imageAlt": "Air terjun tinggi Curug Cipendok di tengah hutan lindung Cilongok",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
+    "id": "museum-bri",
+    "slug": "museum-bri-purwokerto",
+    "nama": "Museum BRI Purwokerto",
+    "kategori": "sejarah",
+    "urutanAlur": 6,
+    "zonaAlur": "Purwokerto",
+    "lokasi": "Jl. Jenderal Soedirman No. 57, Purwokerto Barat",
+    "koordinat": {
+      "lat": -7.4243,
+      "lng": 109.2297
+    },
+    "jamBuka": "09.00 - 14.00 WIB (Minggu - Kamis)",
+    "tiketEstimasi": "Gratis",
+    "durasiKunjunganJam": 1.5,
+    "ringkasan": "Satu-satunya museum perbankan milik BRI yang berdiri tepat di kota kelahiran bank pertama Indonesia pada tahun 1895.",
+    "deskripsi": "Tak banyak yang tahu bahwa cikal bakal Bank Rakyat Indonesia lahir di Purwokerto pada 16 Desember 1895 atas prakarsa Raden Bei Aria Wirjaatmadja. Di Museum BRI, pengunjung dapat melihat replika gedung asli De Poerwokertosche Hulp en Spaarbank der Inlandsche Hoofden, koleksi mata uang kuno dari masa VOC hingga rupiah modern, brankas tua, dan mesin pembukuan klasik.",
+    "dayaTarik": [
+      "Koleksi uang kuno Nusantara, zaman kolonial, hingga seri kemerdekaan",
+      "Replika kantor bank pertama yang berdiri di Purwokerto",
+      "Gratis biaya masuk dan sangat informatif untuk wisata edukasi"
+    ],
+    "tipsKunjungan": "Perhatikan hari operasional (biasanya tutup pada hari Jumat, Sabtu, dan libur nasional). Cek jadwal terbaru sebelum berkunjung.",
+    "image": "/images/wisata/museum-bri.webp",
+    "imageAlt": "Gedung Museum Bank Rakyat Indonesia di Jalan Jenderal Soedirman Purwokerto",
+    "imageCredit": "Wikimedia Commons (Public Domain)"
+  },
+  {
+    "id": "menara-teratai",
+    "slug": "menara-teratai-purwokerto",
+    "nama": "Menara Pandang Teratai Purwokerto",
+    "kategori": "ikon-kota",
+    "urutanAlur": 7,
+    "zonaAlur": "Purwokerto",
+    "lokasi": "Jl. Bung Karno, Kedungwuluh, Purwokerto Barat",
+    "koordinat": {
+      "lat": -7.4293,
+      "lng": 109.2314
+    },
+    "jamBuka": "09.00 - 22.00 WIB",
+    "tiketEstimasi": "Rp20.000 - Rp25.000",
+    "durasiKunjunganJam": 1.5,
+    "ringkasan": "Ikon modern Purwokerto setinggi 117 meter dengan lantai kaca tembus pandang dan panorama 360 derajat kota hingga Gunung Slamet.",
+    "deskripsi": "Berdiri megah di koridor Jalan Bung Karno, Menara Pandang Teratai menjadi wajah baru pariwisata urban Purwokerto sejak 2022. Dari dek pandang lantai 3 dan puncak kuncup teratai, pengunjung bisa menikmati siluet megah Gunung Slamet di pagi hari atau gemerlap lampu kota Purwokerto di malam hari.",
+    "dayaTarik": [
+      "Jembatan berlantai kaca (glass floor) untuk uji adrenalin",
+      "Pemandangan 360 derajat Kota Purwokerto dan Gunung Slamet",
+      "Area kuliner dan ruang publik yang ramai saat sore hingga malam"
+    ],
+    "tipsKunjungan": "Waktu terbaik berkunjung adalah menjelang matahari terbenam (16.30 - 18.30 WIB) agar mendapat pemandangan sore sekaligus lampu kota malam.",
+    "image": "/images/wisata/menara-teratai.webp",
+    "imageAlt": "Menara Pandang Teratai Purwokerto menjulang tinggi di kawasan Jalan Bung Karno",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
+    "id": "kota-lama-banyumas",
+    "slug": "kota-lama-banyumas",
+    "nama": "Kawasan Kota Lama Banyumas",
+    "kategori": "sejarah",
+    "urutanAlur": 8,
+    "zonaAlur": "Sungai Serayu & Kota Lama",
+    "lokasi": "Kecamatan Banyumas, Kabupaten Banyumas",
+    "koordinat": {
+      "lat": -7.515,
+      "lng": 109.2942
+    },
+    "jamBuka": "24 Jam (Museum Wayang: 08.00 - 15.00 WIB)",
+    "tiketEstimasi": "Gratis (Kawasan) / Rp5.000 (Museum)",
+    "durasiKunjunganJam": 2.5,
+    "ringkasan": "Bekas pusat pemerintahan Kadipaten Banyumas di tepi Sungai Serayu yang menyimpan Masjid Agung Nur Sulaiman, Museum Wayang Sendang Mas, dan deretan bangunan kolonial.",
+    "deskripsi": "Perjalanan menyusuri Banyumas berpuncak di Kota Lama Banyumas, saksi bisu berdirinya kabupaten ini sejak abad ke-16. Di sekitar Alun-Alun Banyumas berdiri Masjid Agung Nur Sulaiman yang dibangun pada 1756, Kompleks Pendopo Kecamatan, Museum Wayang Banyumas (Sendang Mas), Klenteng Boen Tek Bio, hingga galeri batik tradisional yang memikat untuk dijelajahi dengan berjalan kaki.",
+    "dayaTarik": [
+      "Masjid Agung Nur Sulaiman berarsitektur Jawa klasik abad ke-18",
+      "Museum Wayang Banyumas dengan koleksi wayang gagrak Banyumasan",
+      "Kawasan pedestrian ramah jalan kaki dekat aliran Sungai Serayu"
+    ],
+    "tipsKunjungan": "Gabungkan kunjungan ke Kota Lama Banyumas dengan wisata kuliner Nopia Mino di Desa Pekunden yang berjarak kurang dari 5 menit.",
+    "image": "/images/wisata/kota-lama-banyumas.webp",
+    "imageAlt": "Suasana kawasan bersejarah Kota Lama Banyumas dan Masjid Agung Nur Sulaiman",
+    "imageCredit": "Wikimedia Commons (CC BY-SA 4.0)"
+  }
+]

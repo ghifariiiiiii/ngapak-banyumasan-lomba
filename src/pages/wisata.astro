@@ -1,0 +1,197 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InteractiveMap from '../components/InteractiveMap.astro';
+import WisataCard from '../components/WisataCard.astro';
+import Toast from '../components/Toast.astro';
+import wisataData from '../data/wisata.json';
+
+const sortedWisata = [...wisataData].sort((a, b) => a.urutanAlur - b.urutanAlur);
+
+const filters = [
+  { key: 'semua', label: 'Semua Destinasi' },
+  { key: 'alam', label: 'Wisata Alam' },
+  { key: 'sejarah', label: 'Sejarah' },
+  { key: 'ikon-kota', label: 'Ikon Kota' },
+  { key: 'kuliner', label: 'Sentra Kuliner (Peta)' },
+];
+---
+
+<Layout
+  title="Wisata & Peta Interaktif Banyumas – Ngapak Pisan"
+  description="Peta wisata interaktif Kabupaten Banyumas dari Lereng Gunung Slamet, Baturraden, Purwokerto, hingga Kota Lama Banyumas."
+>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
+        Wisata & Peta Interaktif Banyumas
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
+        Susuri titik-titik wisata alam, cagar sejarah, dan sentra kuliner di peta interaktif. Klik
+        penanda lokasi untuk melihat informasi cepat atau masukkan langsung ke rencana perjalanan
+        rika.
+      </p>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter kategori wisata dan peta">
+      {
+        filters.map((f, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'wisata-filter-btn min-h-[44px] rounded-full border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-primary bg-primary text-surface'
+                : 'border-sandstone bg-surface text-river-stone hover:border-primary/50 hover:text-primary',
+            ]}
+            data-filter={f.key}
+          >
+            {f.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Interactive Map -->
+    <div class="mt-6">
+      <InteractiveMap />
+    </div>
+
+    <!-- Destination Grid -->
+    <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {sortedWisata.map((item) => <WisataCard item={item} />)}
+    </div>
+  </section>
+
+  <Toast />
+</Layout>
+
+<script>
+  const STORAGE_KEY = 'ngapak_itinerary_v1';
+  const filterBtns = document.querySelectorAll('.wisata-filter-btn');
+  const cards = document.querySelectorAll('.wisata-card');
+
+  function applyFilter(selected: string) {
+    filterBtns.forEach((b) => {
+      const key = b.getAttribute('data-filter');
+      if (key === selected) {
+        b.classList.remove('border-sandstone', 'bg-surface', 'text-river-stone');
+        b.classList.add('border-primary', 'bg-primary', 'text-surface');
+      } else {
+        b.classList.remove('border-primary', 'bg-primary', 'text-surface');
+        b.classList.add('border-sandstone', 'bg-surface', 'text-river-stone');
+      }
+    });
+
+    cards.forEach((card) => {
+      const cardCat = card.getAttribute('data-kategori');
+      if (selected === 'semua' || selected === 'kuliner' || cardCat === selected) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    window.dispatchEvent(
+      new CustomEvent('ngapak:filter-wisata', { detail: { kategori: selected } })
+    );
+  }
+
+  // Apply URL query param if present (e.g. /wisata?kategori=alam)
+  const params = new URLSearchParams(window.location.search);
+  const queryKat = params.get('kategori');
+  if (queryKat) {
+    applyFilter(queryKat);
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter') || 'semua';
+      applyFilter(selected);
+    });
+  });
+
+  // Focus map on card click
+  document.querySelectorAll('.focus-map-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id') || '';
+      const lat = parseFloat(btn.getAttribute('data-lat') || '0');
+      const lng = parseFloat(btn.getAttribute('data-lng') || '0');
+      window.dispatchEvent(new CustomEvent('ngapak:focus-map', { detail: { id, lat, lng } }));
+    });
+  });
+
+  function addItemToItinerary(detail: {
+    id: string;
+    nama: string;
+    tipe: string;
+    lokasi: string;
+    durasiJam: number;
+  }) {
+    let state = {
+      duration: 2,
+      items: [] as Array<{
+        id: string;
+        nama: string;
+        tipe: string;
+        lokasi: string;
+        day: number;
+        durasiJam: number;
+      }>,
+    };
+
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items)) state = parsed;
+      }
+    } catch {
+      // fresh state
+    }
+
+    const exists = state.items.some((i) => i.id === detail.id && i.tipe === detail.tipe);
+    if (exists) {
+      window.dispatchEvent(
+        new CustomEvent('ngapak:toast', {
+          detail: { message: `${detail.nama} sudah ada di Itinerary rika.`, type: 'info' },
+        })
+      );
+      return;
+    }
+
+    state.items.push({
+      id: detail.id,
+      nama: detail.nama,
+      tipe: detail.tipe,
+      lokasi: detail.lokasi,
+      day: 1,
+      durasiJam: detail.durasiJam || 2,
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+    window.dispatchEvent(
+      new CustomEvent('ngapak:toast', {
+        detail: { message: `${detail.nama} ditambahkan ke Hari 1 Itinerary!`, type: 'success' },
+      })
+    );
+  }
+
+  document.querySelectorAll('.add-wisata-itinerary').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addItemToItinerary({
+        id: btn.getAttribute('data-id') || '',
+        nama: btn.getAttribute('data-nama') || '',
+        tipe: 'wisata',
+        lokasi: btn.getAttribute('data-lokasi') || 'Banyumas',
+        durasiJam: parseFloat(btn.getAttribute('data-durasi') || '2'),
+      });
+    });
+  });
+
+  // Listen to popup add-itinerary event from InteractiveMap
+  window.addEventListener('ngapak:add-itinerary', ((e: CustomEvent) => {
+    addItemToItinerary(e.detail);
+  }) as EventListener);
+</script>

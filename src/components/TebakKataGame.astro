@@ -1,0 +1,182 @@
+---
+import kamusData from '../data/kamus.json';
+---
+
+<section
+  id="tebak-kata-root"
+  class="rounded-2xl border border-sandstone bg-primary p-6 text-rice-paper sm:p-8"
+  data-kamus={JSON.stringify(kamusData)}
+>
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-primary-light/40 pb-5">
+    <div>
+      <h2 class="font-display text-2xl font-bold text-surface sm:text-3xl">
+        Mini-Game: Tebak Arti Kata Ngapak
+      </h2>
+      <p class="mt-1 text-sm text-sandstone/90">
+        Uji instingmu! Pilih arti Bahasa Indonesia yang paling tepat.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="rounded-xl bg-primary-dark px-4 py-2 text-center">
+        <span class="block text-[11px] font-semibold tracking-wide text-tertiary uppercase">Streak</span>
+        <span id="tebak-streak" class="font-display text-2xl font-bold text-surface">0</span>
+      </div>
+      <div class="rounded-xl bg-primary-dark px-4 py-2 text-center">
+        <span class="block text-[11px] font-semibold tracking-wide text-sandstone/80 uppercase">Rekor</span>
+        <span id="tebak-best" class="font-display text-2xl font-bold text-tertiary">0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <p class="text-xs font-semibold tracking-wider text-tertiary uppercase">
+      Apa arti kata ini?
+    </p>
+    <div class="mt-2 flex flex-wrap items-baseline gap-3">
+      <h3 id="tebak-kata-prompt" class="font-display text-3xl font-bold text-surface sm:text-4xl">
+        ...
+      </h3>
+      <span id="tebak-kata-pelafalan" class="text-sm text-sandstone/80 italic"></span>
+    </div>
+
+    <div id="tebak-options" class="mt-6 grid gap-3 sm:grid-cols-2">
+      <!-- Options rendered dynamically -->
+    </div>
+
+    <div id="tebak-feedback" class="mt-5 hidden rounded-xl bg-primary-dark p-4 text-sm">
+      <p id="tebak-feedback-title" class="font-bold"></p>
+      <p id="tebak-feedback-example" class="mt-1 text-sandstone/90"></p>
+      <button
+        id="tebak-next-btn"
+        type="button"
+        class="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-tertiary px-6 py-2 text-xs font-bold text-primary-dark transition-colors hover:bg-tertiary-light cursor-pointer"
+      >
+        <span>Kata Berikutnya</span>
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface KamusEntry {
+    id: number;
+    kata: string;
+    pelafalan: string;
+    arti: string;
+    contohNgapak: string;
+    contohIndo: string;
+  }
+
+  const root = document.getElementById('tebak-kata-root');
+  const BEST_KEY = 'ngapak_tebak_best_v1';
+
+  if (root) {
+    const entries: KamusEntry[] = JSON.parse(root.getAttribute('data-kamus') || '[]');
+    const promptEl = document.getElementById('tebak-kata-prompt');
+    const pelafalanEl = document.getElementById('tebak-kata-pelafalan');
+    const optionsEl = document.getElementById('tebak-options');
+    const feedbackEl = document.getElementById('tebak-feedback');
+    const feedbackTitleEl = document.getElementById('tebak-feedback-title');
+    const feedbackExampleEl = document.getElementById('tebak-feedback-example');
+    const nextBtn = document.getElementById('tebak-next-btn');
+    const streakEl = document.getElementById('tebak-streak');
+    const bestEl = document.getElementById('tebak-best');
+
+    let streak = 0;
+    let best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
+    let currentEntry: KamusEntry | null = null;
+    let answered = false;
+
+    if (bestEl) bestEl.textContent = String(best);
+
+    function shuffle<T>(arr: T[]): T[] {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function nextQuestion() {
+      answered = false;
+      feedbackEl?.classList.add('hidden');
+      if (entries.length < 4) return;
+
+      const randomIdx = Math.floor(Math.random() * entries.length);
+      currentEntry = entries[randomIdx];
+
+      const distractors = shuffle(entries.filter((e) => e.id !== currentEntry?.id)).slice(0, 3);
+      const choices = shuffle([currentEntry, ...distractors]);
+
+      if (promptEl) promptEl.textContent = currentEntry.kata;
+      if (pelafalanEl) pelafalanEl.textContent = `/${currentEntry.pelafalan}/`;
+
+      if (optionsEl) {
+        optionsEl.innerHTML = '';
+        choices.forEach((choice) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'min-h-[48px] rounded-xl border border-rice-paper/20 bg-surface/10 px-4 py-3 text-left text-sm font-semibold text-surface transition-colors hover:bg-surface/20 cursor-pointer';
+          btn.textContent = choice.arti;
+          btn.addEventListener('click', () => handleAnswer(choice, btn));
+          optionsEl.appendChild(btn);
+        });
+      }
+    }
+
+    function handleAnswer(selected: KamusEntry, clickedBtn: HTMLButtonElement) {
+      if (answered || !currentEntry) return;
+      answered = true;
+
+      const isCorrect = selected.id === currentEntry.id;
+
+      if (optionsEl) {
+        Array.from(optionsEl.children).forEach((child) => {
+          const b = child as HTMLButtonElement;
+          b.disabled = true;
+          b.classList.remove('hover:bg-surface/20', 'cursor-pointer');
+          if (b.textContent === currentEntry?.arti) {
+            b.classList.remove('bg-surface/10', 'border-rice-paper/20');
+            b.classList.add('bg-tertiary', 'text-primary-dark', 'border-tertiary');
+          }
+        });
+      }
+
+      if (!isCorrect) {
+        clickedBtn.classList.remove('bg-surface/10');
+        clickedBtn.classList.add('bg-secondary', 'border-secondary-light');
+        streak = 0;
+        if (feedbackTitleEl) {
+          feedbackTitleEl.textContent = `Kurang tepat! Jawaban yang benar: "${currentEntry.arti}".`;
+          feedbackTitleEl.className = 'font-bold text-tertiary-light';
+        }
+      } else {
+        streak++;
+        if (streak > best) {
+          best = streak;
+          localStorage.setItem(BEST_KEY, String(best));
+          if (bestEl) bestEl.textContent = String(best);
+        }
+        if (feedbackTitleEl) {
+          feedbackTitleEl.textContent = 'Bener pisan! Jawabanmu tepat.';
+          feedbackTitleEl.className = 'font-bold text-tertiary';
+        }
+      }
+
+      if (streakEl) streakEl.textContent = String(streak);
+      if (feedbackExampleEl) {
+        feedbackExampleEl.textContent = `Contoh: "${currentEntry.contohNgapak}" (${currentEntry.contohIndo})`;
+      }
+      feedbackEl?.classList.remove('hidden');
+    }
+
+    nextBtn?.addEventListener('click', nextQuestion);
+    nextQuestion();
+  }
+</script>

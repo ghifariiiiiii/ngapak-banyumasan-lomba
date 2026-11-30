@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:35:00Z",
+  "title": "Design System: Ngapak Pisan",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Slamet Forest Green",
+        "canonical": "#1b4d3e"
+      },
+      "secondary": {
+        "role": "secondary",
+        "displayName": "Serayu Terracotta",
+        "canonical": "#8c5332"
+      },
+      "tertiary": {
+        "role": "tertiary",
+        "displayName": "Batik Brass Gold",
+        "canonical": "#c89b3c"
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Warm Rice Paper",
+        "canonical": "#faf8f5"
+      },
+      "neutral-surface": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#ffffff"
+      },
+      "neutral-border": {
+        "role": "neutral",
+        "displayName": "Sandstone Border",
+        "canonical": "#e7dfd5"
+      },
+      "neutral-text": {
+        "role": "neutral",
+        "displayName": "Charcoal Bark",
+        "canonical": "#24201d"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Playfair Display",
+        "purpose": "Hero and major cultural titles"
+      },
+      "body": {
+        "displayName": "Plus Jakarta Sans",
+        "purpose": "Clean, highly readable narrative prose"
+      }
+    },
+    "shadows": [
+      {
+        "name": "subtle-surface",
+        "value": "0 2px 8px rgba(36, 32, 29, 0.04)",
+        "purpose": "Resting card state"
+      },
+      {
+        "name": "elevated-hover",
+        "value": "0 12px 28px rgba(36, 32, 29, 0.08)",
+        "purpose": "Card hover state"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default easing for micro-interactions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "narrative": {
+    "northStar": "Slamet Ke Serayu: Kehangatan Bumi & Jiwa Cablaka",
+    "overview": "Desain sistem Ngapak Pisan memadukan kemegahan alam pegunungan Gunung Slamet yang sejuk nan asri dengan kehangatan tanah liat lembah Sungai Serayu serta kearifan tradisi Batik Banyumasan.",
+    "keyCharacteristics": [
+      "Palet Bernapas Alam",
+      "Tipografi Berwibawa & Hangat",
+      "Permukaan Taktil & Bernuansa",
+      "Mikrointeraksi Responsif"
+    ],
+    "rules": [
+      {
+        "name": "The 10% Gold Accent Rule",
+        "body": "Warna Batik Brass Gold tidak boleh menempati lebih dari 10% luas tampilan layar.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Pure-Black Rule",
+        "body": "Dilarang keras menggunakan warna hitam murni (#000000). Selalu gunakan Charcoal Bark.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tonal-First Depth Rule",
+        "body": "Gunakan pergantian warna permukaan dan garis tepi sebelum menambahkan bayangan.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do gunakan bahasa pengantar dialek Ngapak secara berkelas.",
+      "Do pastikan seluruh gambar menampilkan atribut alt informatif.",
+      "Do pertahankan kontras teks terhadap latar belakang minimal 4.5:1."
+    ],
+    "donts": [
+      "Don't gunakan bayangan gelap hitam pekat.",
+      "Don't gunakan font display dekoratif untuk paragraf teks panjang.",
+      "Don't biarkan peta menelan gestur scroll pengguna ponsel."
+    ]
+  }
+}

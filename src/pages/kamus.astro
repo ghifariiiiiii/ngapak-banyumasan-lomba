@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import KamusSearch from '../components/KamusSearch.astro';
+import TebakKataGame from '../components/TebakKataGame.astro';
+---
+
+<Layout
+  title="Kamus Mini Ngapak & Tebak Kata – Ngapak Pisan"
+  description="Belajar kosakata dialek Ngapak Banyumasan sehari-hari lewat pencarian instan dan mini-game Tebak Arti Kata."
+>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
+        Kamus Mini Dialek Ngapak
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
+        Pelajari kosakata Banyumasan yang <em>semanak</em> dan <em>cablaka</em>. Cari arti kata
+        seketika atau mainkan kuis Tebak Arti Kata di bawah ini.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <TebakKataGame />
+    </div>
+
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-charcoal sm:text-3xl mb-6">
+        Daftar Kosakata Ngapak
+      </h2>
+      <KamusSearch />
+    </div>
+  </section>
+</Layout>

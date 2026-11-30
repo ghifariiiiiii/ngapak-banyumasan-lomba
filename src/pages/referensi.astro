@@ -1,0 +1,189 @@
+---
+import Layout from '../layouts/Layout.astro';
+import budayaData from '../data/budaya.json';
+import kulinerData from '../data/kuliner.json';
+import wisataData from '../data/wisata.json';
+
+const photoCredits = [
+  ...budayaData.map((b) => ({
+    kategori: 'Budaya',
+    judul: b.nama,
+    path: b.image,
+    lisensi: b.imageCredit,
+  })),
+  ...kulinerData.map((k) => ({
+    kategori: 'Kuliner',
+    judul: k.nama,
+    path: k.image,
+    lisensi: k.imageCredit,
+  })),
+  ...wisataData.map((w) => ({
+    kategori: 'Wisata',
+    judul: w.nama,
+    path: w.image,
+    lisensi: w.imageCredit,
+  })),
+];
+
+const literatureSources = [
+  {
+    instansi: 'Pemerintah Kabupaten Banyumas',
+    keterangan: 'Sejarah berdirinya Kabupaten Banyumas, Raden Joko Kaiman (Adipati Mrapat), dan profil daerah.',
+    url: 'https://banyumaskab.go.id',
+  },
+  {
+    instansi: 'Dinporabudpar Kabupaten Banyumas',
+    keterangan: 'Dokumentasi resmi destinasi wisata (Lokawisata Baturraden, Curug Cipendok, Kota Lama) dan seni budaya.',
+    url: 'https://dinporabudpar.banyumaskab.go.id',
+  },
+  {
+    instansi: 'Direktorat Warisan Budaya Takbenda (Kemendikbudristek)',
+    keterangan: 'Penetapan WBTb Indonesia untuk Ebeg, Lengger Banyumasan, Calung, Wayang Gagrak Banyumasan, dan Begalan.',
+    url: 'https://warisanbudaya.kemdikbud.go.id',
+  },
+  {
+    instansi: 'Balai Bahasa Provinsi Jawa Tengah',
+    keterangan: 'Referensi fonologi, kosakata, dan karakteristik linguistik dialek Jawa Banyumasan (Ngapak).',
+    url: 'https://balaibahasajateng.kemdikbud.go.id',
+  },
+  {
+    instansi: 'Museum Bank Rakyat Indonesia (BRI) Purwokerto',
+    keterangan: 'Arsip sejarah perbankan rakyat pertama di Indonesia (1895) dan koleksi cikal bakal BRI.',
+    url: 'https://bri.co.id',
+  },
+];
+
+const techCredits = [
+  { nama: 'Astro', peran: 'Static Site Generator (SSG) untuk performa web cepat', lisensi: 'MIT License' },
+  { nama: 'Tailwind CSS v4', peran: 'Utility-first styling dengan design token kustom', lisensi: 'MIT License' },
+  { nama: 'Leaflet.js', peran: 'Peta interaktif ringan ramah mobile', lisensi: 'BSD-2-Clause' },
+  { nama: 'OpenStreetMap', peran: 'Penyedia data tiles peta terbuka tanpa API key', lisensi: 'ODbL' },
+  { nama: 'Google Fonts', peran: 'Tipografi Playfair Display & Plus Jakarta Sans', lisensi: 'SIL Open Font License' },
+];
+---
+
+<Layout
+  title="Referensi, Kredit Aset & Transparansi AI – Ngapak Pisan"
+  description="Daftar sumber teks resmi, kredit lisensi foto Creative Commons, pustaka open source, dan pernyataan penggunaan AI."
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
+        Referensi & Kredit Karya
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
+        Halaman ini disusun sebagai bentuk kepatuhan terhadap etika penulisan, hak cipta aset
+        terbuka, serta transparansi teknis untuk kompetisi <strong>Jelajah Nusantara Digital: Wisata dan Budaya Daerahku</strong>.
+      </p>
+    </div>
+
+    <!-- 1. Sumber Pustaka & Data Daerah -->
+    <section class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-charcoal">
+        1. Sumber Pustaka & Informasi Resmi
+      </h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {
+          literatureSources.map((src) => (
+            <article class="rounded-2xl border border-sandstone bg-surface p-5">
+              <h3 class="font-display text-lg font-bold text-primary">{src.instansi}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-river-stone">{src.keterangan}</p>
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-secondary underline underline-offset-4 hover:text-primary"
+              >
+                <span>{src.url}</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 2. Atribusi Foto & Media -->
+    <section class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-charcoal">
+        2. Kredit Aset Visual & Lisensi Foto
+      </h2>
+      <p class="mt-2 text-sm text-river-stone">
+        Seluruh foto yang digunakan berasal dari dokumentasi pribadi maupun sumber berlisensi terbuka
+        (Wikimedia Commons / Creative Commons).
+      </p>
+
+      <div class="mt-4 overflow-x-auto rounded-2xl border border-sandstone bg-surface">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-sandstone bg-rice-paper text-xs font-bold tracking-wider text-charcoal uppercase">
+            <tr>
+              <th class="px-5 py-3.5">Kategori</th>
+              <th class="px-5 py-3.5">Judul Konten</th>
+              <th class="px-5 py-3.5">Sumber & Lisensi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sandstone/70">
+            {
+              photoCredits.map((item) => (
+                <tr class="hover:bg-rice-paper/60">
+                  <td class="px-5 py-3 font-semibold text-primary">{item.kategori}</td>
+                  <td class="px-5 py-3 text-charcoal">{item.judul}</td>
+                  <td class="px-5 py-3 text-river-stone">{item.lisensi}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Pustaka & Teknologi -->
+    <section class="mt-12">
+      <h2 class="font-display text-2xl font-bold text-charcoal">
+        3. Pustaka Kode & Layanan Terbuka
+      </h2>
+      <div class="mt-4 overflow-x-auto rounded-2xl border border-sandstone bg-surface">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-sandstone bg-rice-paper text-xs font-bold tracking-wider text-charcoal uppercase">
+            <tr>
+              <th class="px-5 py-3.5">Teknologi</th>
+              <th class="px-5 py-3.5">Peran dalam Proyek</th>
+              <th class="px-5 py-3.5">Lisensi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-sandstone/70">
+            {
+              techCredits.map((tech) => (
+                <tr class="hover:bg-rice-paper/60">
+                  <td class="px-5 py-3 font-semibold text-primary">{tech.nama}</td>
+                  <td class="px-5 py-3 text-charcoal">{tech.peran}</td>
+                  <td class="px-5 py-3 text-river-stone">{tech.lisensi}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Pernyataan Penggunaan AI -->
+    <section class="mt-12 rounded-2xl border border-sandstone bg-primary p-6 text-rice-paper sm:p-8">
+      <h2 class="font-display text-2xl font-bold text-surface">
+        4. Pernyataan Transparansi Penggunaan AI (Pasal 4.2)
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-sandstone/90 sm:text-base">
+        Sesuai ketentuan lomba mengenai pemanfaatan alat bantu kecerdasan buatan (AI), kami
+        menyatakan secara terbuka bahwa AI digunakan secara terbatas sebagai asisten pendukung
+        dalam:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-sandstone/90">
+        <li>Penyusunan kerangka dokumen perencanaan teknis (PRD & task breakdown).</li>
+        <li>Bantuan penulisan kerangka awal komponen Astro, styling Tailwind CSS, dan validasi struktur data JSON.</li>
+        <li>Penyuntingan tata bahasa agar tetap konsisten, santun, dan akurat.</li>
+      </ul>
+      <p class="mt-4 text-sm leading-relaxed text-tertiary-light">
+        Seluruh keputusan arsitektur, kurasi data budaya lokal, penyesuaian desain visual, serta
+        alur kode telah ditinjau, diuji, dan dipahami sepenuhnya oleh tim pengembang.
+      </p>
+    </section>
+  </section>
+</Layout>

@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BudayaCard from '../components/BudayaCard.astro';
+import BudayaModal from '../components/BudayaModal.astro';
+import budayaData from '../data/budaya.json';
+
+const categories = ['Semua', ...new Set(budayaData.map((b) => b.kategori))];
+---
+
+<Layout
+  title="Budaya & Tradisi Banyumasan – Ngapak Pisan"
+  description="Kenali kekayaan seni pertunjukan, dialek Ngapak, Lengger, Ebeg, Calung, Begalan, Batik Banyumasan, dan sejarah Kota Lama Banyumas."
+>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-3xl font-bold text-primary sm:text-5xl">
+        Budaya & Tradisi Banyumasan
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-river-stone sm:text-lg">
+        Di balik tutur kata yang lugas, Banyumas menyimpan warisan seni dan adat istiadat yang
+        tumbuh dari kehidupan rakyat agraris. Setiap kesenian dipelihara dengan penuh rasa hormat
+        dan kebersamaan.
+      </p>
+    </div>
+
+    <!-- Filter Chips -->
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter kategori budaya">
+      {
+        categories.map((cat, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'budaya-filter-btn min-h-[44px] rounded-full border px-4 py-2 text-sm font-semibold transition-colors cursor-pointer',
+              idx === 0
+                ? 'border-primary bg-primary text-surface'
+                : 'border-sandstone bg-surface text-river-stone hover:border-primary/50 hover:text-primary',
+            ]}
+            data-filter={cat}
+          >
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Cultural Grid -->
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {budayaData.map((item) => <BudayaCard item={item} />)}
+    </div>
+  </section>
+
+  <BudayaModal items={budayaData} />
+</Layout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.budaya-filter-btn');
+  const cards = document.querySelectorAll('.budaya-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('border-primary', 'bg-primary', 'text-surface');
+        b.classList.add('border-sandstone', 'bg-surface', 'text-river-stone');
+      });
+      btn.classList.remove('border-sandstone', 'bg-surface', 'text-river-stone');
+      btn.classList.add('border-primary', 'bg-primary', 'text-surface');
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-kategori');
+        if (selected === 'Semua' || cardCat === selected) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>

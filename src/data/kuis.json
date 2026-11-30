@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "kategori": "Bahasa",
+    "pertanyaan": "Dalam bahasa Banyumasan (Ngapak), apa arti kata 'kencot'?",
+    "pilihan": [
+      "Kenyang sekali",
+      "Lapar",
+      "Mengantuk",
+      "Kedinginan"
+    ],
+    "jawabanBenar": 1,
+    "penjelasan": "'Kencot' berarti lapar. Jika temanmu di Purwokerto bilang 'inyong kencot', artinya saatnya mengajak makan sroto atau mendoan!"
+  },
+  {
+    "id": 2,
+    "kategori": "Kuliner",
+    "pertanyaan": "Apa yang membedakan Soto Sokaraja (Sroto) dari kebanyakan soto di daerah Jawa lainnya?",
+    "pilihan": [
+      "Menggunakan kuah santan kuning kental",
+      "Disajikan dengan sambal kacang, ketupat, dan kerupuk cantir",
+      "Menggunakan mi kuning dan telur rebus utuh",
+      "Disajikan tanpa kuah seperti nasi goreng"
+    ],
+    "jawabanBenar": 1,
+    "penjelasan": "Ciri khas utama Soto Sokaraja adalah sambal kacang legit yang diaduk ke kuah kaldu, penggunaan ketupat, serta taburan kerupuk cantir warna-warni."
+  },
+  {
+    "id": 3,
+    "kategori": "Budaya",
+    "pertanyaan": "Siapakah tokoh punakawan ikonik dalam Wayang Kulit Gagrak Banyumasan yang berwatak jujur, berani, dan blak-blakan?",
+    "pilihan": [
+      "Petruk",
+      "Bawor",
+      "Togog",
+      "Bilung"
+    ],
+    "jawabanBenar": 1,
+    "penjelasan": "Bawor adalah padanan Bagong dalam gaya Banyumasan yang menjadi simbol watak cablaka dan ikon kultural masyarakat Banyumas."
+  },
+  {
+    "id": 4,
+    "kategori": "Budaya",
+    "pertanyaan": "Tradisi seni tutur jenaka dalam upacara pernikahan adat Banyumas yang membawa pikulan perabot dapur (brenong kepang) disebut...",
+    "pilihan": [
+      "Begalan",
+      "Sekaten",
+      "Grebeg",
+      "Tedhak Siten"
+    ],
+    "jawabanBenar": 0,
+    "penjelasan": "Begalan digelar untuk memberi petuah rumah tangga lewat simbol perkakas dapur sekaligus melambangkan 'merampas' hal-hal buruk dari kehidupan pengantin."
+  },
+  {
+    "id": 5,
+    "kategori": "Budaya",
+    "pertanyaan": "Bagaimana cara memainkan alat musik tradisional Calung Banyumasan?",
+    "pilihan": [
+      "Digoyangkan seperti angklung",
+      "Dipetik senarnya",
+      "Dipukul bilah bambunya dengan pemukul kayu",
+      "Digesek dengan busur"
+    ],
+    "jawabanBenar": 2,
+    "penjelasan": "Berbeda dari angklung yang digoyangkan, bilah bambu wulung pada Calung Banyumasan dimainkan dengan cara dipukul."
+  },
+  {
+    "id": 6,
+    "kategori": "Kuliner",
+    "pertanyaan": "Dari mana asal nama 'Mendoan' pada tempe goreng khas Banyumas?",
+    "pilihan": [
+      "Nama desa pembuat tempe pertama",
+      "Dari kata 'mendo' yang berarti setengah matang atau lembek",
+      "Dari nama jenis daun pisang pembungkusnya",
+      "Singkatan dari menu doa harian"
+    ],
+    "jawabanBenar": 1,
+    "penjelasan": "Kata 'mendo' dalam bahasa Banyumasan berarti setengah matang atau lembek—menggambarkan cara menggoreng tempe tipis berbalut tepung secara singkat."
+  },
+  {
+    "id": 7,
+    "kategori": "Sejarah",
+    "pertanyaan": "Siapakah pendiri Kabupaten Banyumas yang juga dikenal dengan gelar Adipati Mrapat?",
+    "pilihan": [
+      "Raden Joko Kaiman",
+      "Pangeran Diponegoro",
+      "Raden Bei Aria Wirjaatmadja",
+      "Ki Ageng Mangir"
+    ],
+    "jawabanBenar": 0,
+    "penjelasan": "Raden Joko Kaiman mendirikan Banyumas pada 22 Februari 1571 dan bergelar Adipati Mrapat karena membagi wilayah Wirasaba menjadi empat bagian secara adil."
+  },
+  {
+    "id": 8,
+    "kategori": "Wisata",
+    "pertanyaan": "Sumber mata air panas belerang alami yang terkenal di kawasan Baturraden adalah...",
+    "pilihan": [
+      "Telaga Sunyi",
+      "Pancuran Pitu dan Pancuran Telu",
+      "Curug Cipendok",
+      "Sungai Serayu"
+    ],
+    "jawabanBenar": 1,
+    "penjelasan": "Pancuran Pitu (tujuh pancuran) dan Pancuran Telu (tiga pancuran) adalah pemandian air panas belerang alami yang berada di kawasan wisata Baturraden."
+  },
+  {
+    "id": 9,
+    "kategori": "Wisata",
+    "pertanyaan": "Bank nasional manakah yang cikal bakalnya berdiri pertama kali di Purwokerto pada 16 Desember 1895 dan kini memiliki museum di sana?",
+    "pilihan": [
+      "Bank Mandiri",
+      "Bank Negara Indonesia (BNI)",
+      "Bank Rakyat Indonesia (BRI)",
+      "Bank Tabungan Negara (BTN)"
+    ],
+    "jawabanBenar": 2,
+    "penjelasan": "BRI berawal dari De Poerwokertosche Hulp en Spaarbank der Inlandsche Hoofden yang didirikan oleh Raden Bei Aria Wirjaatmadja di Purwokerto."
+  },
+  {
+    "id": 10,
+    "kategori": "Budaya",
+    "pertanyaan": "Salah satu motif khas Batik Banyumasan yang terinspirasi dari bentuk daun talas adalah...",
+    "pilihan": [
+      "Parang Rusak",
+      "Mega Mendung",
+      "Lumbon",
+      "Kawung"
+    ],
+    "jawabanBenar": 2,
+    "penjelasan": "Motif Lumbon terinspirasi dari daun talas (lumbu) yang banyak tumbuh di sekitar Banyumas dan melambangkan kesuburan serta keteduhan."
+  }
+]

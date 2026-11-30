@@ -1,0 +1,425 @@
+---
+import wisataData from '../data/wisata.json';
+import kulinerData from '../data/kuliner.json';
+
+const catalogItems = [
+  ...wisataData.map((w) => ({
+    id: w.id,
+    nama: w.nama,
+    tipe: 'wisata' as const,
+    lokasi: w.zonaAlur,
+    durasiJam: w.durasiKunjunganJam,
+  })),
+  ...kulinerData.map((k) => ({
+    id: k.id,
+    nama: k.nama,
+    tipe: 'kuliner' as const,
+    lokasi: k.asalDaerah,
+    durasiJam: 1,
+  })),
+];
+---
+
+<div id="itinerary-root" data-catalog={JSON.stringify(catalogItems)}>
+  <!-- Controls Toolbar -->
+  <div class="no-print flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-sandstone bg-surface p-5">
+    <div class="flex flex-wrap items-center gap-3">
+      <span class="text-sm font-semibold text-charcoal">Durasi Perjalanan:</span>
+      <div class="inline-flex rounded-full border border-sandstone bg-rice-paper p-1" role="group" aria-label="Pilih durasi hari">
+        {
+          [1, 2, 3].map((d) => (
+            <button
+              type="button"
+              class="duration-btn min-h-[40px] rounded-full px-4 py-1.5 text-sm font-semibold transition-colors cursor-pointer"
+              data-duration={d}
+            >
+              {d} Hari
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button
+        id="load-preset-btn"
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-primary/30 bg-rice-paper px-4 py-2 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary/5 cursor-pointer"
+      >
+        Muat Rute Rekomendasi
+      </button>
+
+      <button
+        id="copy-itinerary-btn"
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-primary-light cursor-pointer"
+      >
+        Salin Ringkasan
+      </button>
+
+      <button
+        id="print-itinerary-btn"
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-secondary px-4 py-2 text-xs font-semibold text-surface transition-colors hover:bg-secondary-light cursor-pointer"
+      >
+        Cetak / PDF
+      </button>
+
+      <button
+        id="reset-itinerary-btn"
+        type="button"
+        class="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-sandstone bg-surface px-4 py-2 text-xs font-semibold text-river-stone transition-colors hover:border-secondary hover:text-secondary cursor-pointer"
+      >
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Grid: Planner Slots + Quick Add Sidebar -->
+  <div class="mt-8 grid gap-8 lg:grid-cols-12">
+    <!-- Day Slots -->
+    <div id="day-slots-container" class="space-y-6 lg:col-span-8">
+      <!-- Populated dynamically via client script -->
+    </div>
+
+    <!-- Quick Add Catalog -->
+    <aside class="no-print lg:col-span-4">
+      <div class="sticky top-24 rounded-2xl border border-sandstone bg-surface p-6">
+        <h2 class="font-display text-xl font-bold text-charcoal">
+          Tambah Destinasi & Kuliner
+        </h2>
+        <p class="mt-1 text-xs text-river-stone">
+          Pilih tujuan lalu masukkan ke hari yang diinginkan.
+        </p>
+
+        <div class="mt-4">
+          <label for="quick-add-day" class="block text-xs font-semibold text-charcoal">
+            Masukkan ke:
+          </label>
+          <select
+            id="quick-add-day"
+            class="mt-1.5 w-full min-h-[44px] rounded-xl border border-sandstone bg-rice-paper px-3 py-2 text-sm font-medium text-charcoal focus:border-primary focus:outline-none"
+          >
+            <option value="1">Hari 1</option>
+            <option value="2">Hari 2</option>
+            <option value="3">Hari 3</option>
+          </select>
+        </div>
+
+        <ul class="mt-4 max-h-[420px] space-y-2.5 overflow-y-auto pr-1">
+          {
+            catalogItems.map((c) => (
+              <li class="flex items-center justify-between gap-2 rounded-xl border border-sandstone/80 bg-rice-paper p-3">
+                <div class="min-w-0">
+                  <span
+                    class:list={[
+                      'inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase',
+                      c.tipe === 'wisata'
+                        ? 'bg-primary/10 text-primary'
+                        : 'bg-secondary/10 text-secondary',
+                    ]}
+                  >
+                    {c.tipe}
+                  </span>
+                  <p class="mt-1 truncate text-sm font-semibold text-charcoal">{c.nama}</p>
+                  <p class="truncate text-xs text-river-stone">{c.lokasi} • ~{c.durasiJam} jam</p>
+                </div>
+
+                <button
+                  type="button"
+                  class="quick-add-item-btn flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-surface transition-colors hover:bg-primary-light cursor-pointer"
+                  data-id={c.id}
+                  data-nama={c.nama}
+                  data-tipe={c.tipe}
+                  data-lokasi={c.lokasi}
+                  data-durasi={c.durasiJam}
+                  aria-label={`Tambah ${c.nama} ke itinerary`}
+                >
+                  <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'ngapak_itinerary_v1';
+
+  interface ItineraryItem {
+    id: string;
+    nama: string;
+    tipe: 'wisata' | 'kuliner';
+    lokasi: string;
+    day: number;
+    durasiJam: number;
+  }
+
+  interface ItineraryState {
+    duration: number;
+    items: ItineraryItem[];
+  }
+
+  const slotsContainer = document.getElementById('day-slots-container');
+  const durationBtns = document.querySelectorAll('.duration-btn');
+  const quickAddDaySelect = document.getElementById('quick-add-day') as HTMLSelectElement | null;
+
+  function loadState(): ItineraryState {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.duration === 'number' && Array.isArray(parsed.items)) {
+          return parsed;
+        }
+      }
+    } catch {
+      // ignore
+    }
+    return { duration: 2, items: [] };
+  }
+
+  let state: ItineraryState = loadState();
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function showToast(message: string, type: 'success' | 'info' = 'success') {
+    window.dispatchEvent(new CustomEvent('ngapak:toast', { detail: { message, type } }));
+  }
+
+  function render() {
+    durationBtns.forEach((btn) => {
+      const d = parseInt(btn.getAttribute('data-duration') || '2', 10);
+      if (d === state.duration) {
+        btn.classList.add('bg-primary', 'text-surface');
+        btn.classList.remove('text-river-stone', 'hover:text-primary');
+      } else {
+        btn.classList.remove('bg-primary', 'text-surface');
+        btn.classList.add('text-river-stone', 'hover:text-primary');
+      }
+    });
+
+    if (quickAddDaySelect) {
+      Array.from(quickAddDaySelect.options).forEach((opt) => {
+        const val = parseInt(opt.value, 10);
+        opt.disabled = val > state.duration;
+      });
+      if (parseInt(quickAddDaySelect.value, 10) > state.duration) {
+        quickAddDaySelect.value = String(state.duration);
+      }
+    }
+
+    if (!slotsContainer) return;
+    slotsContainer.innerHTML = '';
+
+    for (let day = 1; day <= state.duration; day++) {
+      const dayItems = state.items.filter((i) => i.day === day);
+      const totalHours = dayItems.reduce((sum, i) => sum + (i.durasiJam || 1), 0);
+
+      const section = document.createElement('section');
+      section.className = 'print-container rounded-2xl border border-sandstone bg-surface p-6';
+
+      const dayHeader = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sandstone pb-4">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-primary">Hari ${day}</h2>
+            <p class="text-xs text-river-stone">
+              ${dayItems.length} agenda • Estimasi durasi ${totalHours} jam
+            </p>
+          </div>
+        </div>
+      `;
+
+      let itemsHtml = '';
+      if (dayItems.length === 0) {
+        itemsHtml = `
+          <div class="mt-4 rounded-xl border border-dashed border-sandstone bg-rice-paper p-6 text-center text-sm text-river-stone">
+            Belum ada agenda di Hari ${day}. Tambahkan destinasi dari daftar di samping atau dari halaman Wisata & Kuliner.
+          </div>
+        `;
+      } else {
+        itemsHtml = `<ul class="mt-4 space-y-3">` +
+          dayItems
+            .map((item, idx) => {
+              const badgeClass =
+                item.tipe === 'wisata'
+                  ? 'bg-primary/10 text-primary'
+                  : 'bg-secondary/10 text-secondary';
+
+              const dayOptions = [1, 2, 3]
+                .filter((d) => d <= state.duration)
+                .map(
+                  (d) =>
+                    `<option value="${d}" ${d === item.day ? 'selected' : ''}>Hari ${d}</option>`
+                )
+                .join('');
+
+              return `
+                <li class="flex flex-col gap-3 rounded-xl border border-sandstone bg-rice-paper p-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-charcoal text-xs font-bold text-surface">${idx + 1}</span>
+                      <span class="rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase ${badgeClass}">${item.tipe}</span>
+                      <span class="text-xs text-river-stone">~${item.durasiJam} jam</span>
+                    </div>
+                    <h3 class="mt-2 font-display text-lg font-bold text-charcoal">${item.nama}</h3>
+                    <p class="text-xs text-river-stone">${item.lokasi}</p>
+                  </div>
+
+                  <div class="no-print flex flex-wrap items-center gap-2">
+                    <select
+                      class="move-day-select min-h-[38px] rounded-full border border-sandstone bg-surface px-3 py-1 text-xs font-semibold text-charcoal"
+                      data-id="${item.id}"
+                      data-tipe="${item.tipe}"
+                      aria-label="Pindahkan ${item.nama} ke hari lain"
+                    >
+                      ${dayOptions}
+                    </select>
+
+                    <button
+                      type="button"
+                      class="remove-item-btn inline-flex min-h-[38px] items-center justify-center rounded-full border border-sandstone bg-surface px-3 py-1 text-xs font-semibold text-secondary hover:border-secondary hover:bg-secondary hover:text-surface cursor-pointer"
+                      data-id="${item.id}"
+                      data-tipe="${item.tipe}"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                </li>
+              `;
+            })
+            .join('') +
+          `</ul>`;
+      }
+
+      section.innerHTML = dayHeader + itemsHtml;
+      slotsContainer.appendChild(section);
+    }
+
+    // Attach dynamic event listeners
+    slotsContainer.querySelectorAll('.move-day-select').forEach((sel) => {
+      sel.addEventListener('change', (e) => {
+        const target = e.target as HTMLSelectElement;
+        const id = target.getAttribute('data-id');
+        const tipe = target.getAttribute('data-tipe');
+        const newDay = parseInt(target.value, 10);
+        const found = state.items.find((i) => i.id === id && i.tipe === tipe);
+        if (found) {
+          found.day = newDay;
+          saveState();
+          render();
+        }
+      });
+    });
+
+    slotsContainer.querySelectorAll('.remove-item-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        const tipe = btn.getAttribute('data-tipe');
+        state.items = state.items.filter((i) => !(i.id === id && i.tipe === tipe));
+        saveState();
+        render();
+        showToast('Agenda dihapus dari itinerary.', 'info');
+      });
+    });
+  }
+
+  durationBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const newDur = parseInt(btn.getAttribute('data-duration') || '2', 10);
+      state.duration = newDur;
+      // Clamp items exceeding new duration
+      state.items.forEach((item) => {
+        if (item.day > newDur) item.day = newDur;
+      });
+      saveState();
+      render();
+    });
+  });
+
+  document.querySelectorAll('.quick-add-item-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-id') || '';
+      const nama = btn.getAttribute('data-nama') || '';
+      const tipe = (btn.getAttribute('data-tipe') as 'wisata' | 'kuliner') || 'wisata';
+      const lokasi = btn.getAttribute('data-lokasi') || 'Banyumas';
+      const durasiJam = parseFloat(btn.getAttribute('data-durasi') || '1');
+      const day = parseInt(quickAddDaySelect?.value || '1', 10);
+
+      if (state.items.some((i) => i.id === id && i.tipe === tipe)) {
+        showToast(`${nama} sudah ada di itinerary.`, 'info');
+        return;
+      }
+
+      state.items.push({ id, nama, tipe, lokasi, day, durasiJam });
+      saveState();
+      render();
+      showToast(`${nama} ditambahkan ke Hari ${day}!`, 'success');
+    });
+  });
+
+  document.getElementById('load-preset-btn')?.addEventListener('click', () => {
+    state = {
+      duration: 2,
+      items: [
+        { id: 'lokawisata-baturraden', nama: 'Lokawisata Baturraden & Pancuran Pitu', tipe: 'wisata', lokasi: 'Lereng Gunung Slamet', day: 1, durasiJam: 3 },
+        { id: 'telaga-sunyi', nama: 'Telaga Sunyi', tipe: 'wisata', lokasi: 'Baturraden', day: 1, durasiJam: 1.5 },
+        { id: 'mendoan', nama: 'Tempe Mendoan', tipe: 'kuliner', lokasi: 'Seluruh Banyumas & Purwokerto', day: 1, durasiJam: 1 },
+        { id: 'museum-bri', nama: 'Museum BRI Purwokerto', tipe: 'wisata', lokasi: 'Purwokerto', day: 2, durasiJam: 1.5 },
+        { id: 'soto-sokaraja', nama: 'Soto Sokaraja (Sroto)', tipe: 'kuliner', lokasi: 'Kecamatan Sokaraja, Banyumas', day: 2, durasiJam: 1 },
+        { id: 'kota-lama-banyumas', nama: 'Kawasan Kota Lama Banyumas', tipe: 'wisata', lokasi: 'Sungai Serayu & Kota Lama', day: 2, durasiJam: 2.5 },
+      ],
+    };
+    saveState();
+    render();
+    showToast('Rute rekomendasi 2 Hari Slamet → Serayu dimuat!', 'success');
+  });
+
+  document.getElementById('copy-itinerary-btn')?.addEventListener('click', async () => {
+    if (state.items.length === 0) {
+      showToast('Itinerary masih kosong.', 'info');
+      return;
+    }
+
+    let text = `RENCANA PERJALANAN BANYUMAS (${state.duration} HARI) – NGAPAK PISAN\n\n`;
+    for (let d = 1; d <= state.duration; d++) {
+      const list = state.items.filter((i) => i.day === d);
+      text += `=== HARI ${d} ===\n`;
+      if (list.length === 0) {
+        text += `(Belum ada agenda)\n`;
+      } else {
+        list.forEach((item, idx) => {
+          text += `${idx + 1}. [${item.tipe.toUpperCase()}] ${item.nama} (${item.lokasi})\n`;
+        });
+      }
+      text += '\n';
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('Ringkasan itinerary disalin ke clipboard!', 'success');
+    } catch {
+      showToast('Gagal menyalin teks otomatis.', 'info');
+    }
+  });
+
+  document.getElementById('print-itinerary-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  document.getElementById('reset-itinerary-btn')?.addEventListener('click', () => {
+    state = { duration: state.duration, items: [] };
+    saveState();
+    render();
+    showToast('Itinerary dikosongkan.', 'info');
+  });
+
+  render();
+</script>

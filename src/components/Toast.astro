@@ -1,0 +1,47 @@
+---
+---
+
+<div
+  id="toast-container"
+  role="status"
+  aria-live="polite"
+  class="pointer-events-none fixed right-4 bottom-4 z-[90] flex flex-col gap-2 sm:right-6 sm:bottom-6"
+>
+</div>
+
+<script>
+  const container = document.getElementById('toast-container');
+
+  window.addEventListener('ngapak:toast', ((e: CustomEvent<{ message: string; type?: 'success' | 'info' }>) => {
+    if (!container) return;
+    const { message, type = 'success' } = e.detail;
+
+    const toast = document.createElement('div');
+    toast.className = `pointer-events-auto flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-floating transition-all duration-300 translate-y-2 opacity-0 ${
+      type === 'success'
+        ? 'border-primary bg-primary text-surface'
+        : 'border-sandstone bg-surface text-charcoal'
+    }`;
+
+    toast.innerHTML = `
+      <svg class="h-5 w-5 shrink-0 text-tertiary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span></span>
+      <a href="/itinerary" class="ml-2 underline decoration-tertiary underline-offset-4 hover:text-tertiary">Lihat</a>
+    `;
+    const span = toast.querySelector('span');
+    if (span) span.textContent = message;
+
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+      toast.classList.remove('translate-y-2', 'opacity-0');
+    });
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-2', 'opacity-0');
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }) as EventListener);
+</script>
