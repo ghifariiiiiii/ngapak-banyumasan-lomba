@@ -75,15 +75,14 @@ const mapPoints = [
   <!-- Leaflet Canvas -->
   <div
     id="banyumas-map"
-    class="h-[380px] w-full sm:h-[460px] z-10"
+    data-lenis-prevent
+    class="relative h-[380px] min-h-[380px] w-full sm:h-[460px] sm:min-h-[460px] z-10 bg-sandstone/30"
     data-points={JSON.stringify(mapPoints)}
     aria-label="Peta interaktif wisata dan kuliner Kabupaten Banyumas"
   ></div>
 </div>
 
 <style is:global>
-  @import 'leaflet/dist/leaflet.css';
-
   .custom-leaflet-popup .leaflet-popup-content-wrapper {
     border-radius: 16px;
     padding: 0;
@@ -115,6 +114,7 @@ const mapPoints = [
 
 <script>
   import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
 
   interface MapPoint {
     id: string;
@@ -145,10 +145,17 @@ const mapPoints = [
       dragging: !isTouchDevice,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 18,
     }).addTo(map);
+
+    // Ensure Leaflet recalculates container dimensions after fonts/layout settle
+    setTimeout(() => map.invalidateSize(), 150);
+    window.addEventListener('load', () => map.invalidateSize());
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => map.invalidateSize()).observe(mapEl);
+    }
 
     const colorMap: Record<string, string> = {
       alam: '#1b4d3e',

@@ -18,6 +18,7 @@ Website eksplorasi wisata, kuliner, dan budaya Kabupaten Banyumas untuk kompetis
 - **Framework:** Astro v5 (Static Site Generation)
 - **Styling:** Tailwind CSS v4 dengan design token kustom (`DESIGN.md`)
 - **Peta Interaktif:** Leaflet + OpenStreetMap (tanpa API key)
+- **Animasi & Scroll:** GSAP + ScrollTrigger (judul per kata), Motion (animasi masuk & *hover/press*), serta Lenis (*smooth scroll*)
 - **Data:** JSON terstruktur (`src/data/`) + `localStorage` sisi klien
 
 ## Cara Menjalankan secara Lokal

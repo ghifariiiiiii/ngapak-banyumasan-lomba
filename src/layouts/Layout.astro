@@ -47,5 +47,125 @@ const {
     </main>
 
     <Footer />
+
+    <script>
+      import gsap from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { animate, inView, hover, press } from 'motion';
+      import Lenis from 'lenis';
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        // 0. Lenis Smooth Scroll synced with GSAP ScrollTrigger
+        const lenis = new Lenis({
+          duration: 1.15,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+        // 1. GSAP + ScrollTrigger: Word-by-word heading reveal
+        const excludedSelectors =
+          '#budaya-modal h2, #quiz-result-panel h2, #quiz-question, #day-slots-container h2';
+        const headings = Array.from(document.querySelectorAll('main h1, main h2')).filter(
+          (el) => !el.matches(excludedSelectors) && (el as HTMLElement).offsetParent !== null
+        );
+
+        headings.forEach((heading) => {
+          const text = heading.textContent?.trim();
+          if (!text) return;
+
+          const tokens = text.split(/(\s+)/);
+          heading.textContent = '';
+
+          const wordSpans: HTMLElement[] = [];
+
+          tokens.forEach((token) => {
+            if (/^\s+$/.test(token)) {
+              heading.appendChild(document.createTextNode(token));
+            } else if (token.length > 0) {
+              const mask = document.createElement('span');
+              mask.className = 'inline-block overflow-hidden align-bottom py-[0.08em] -my-[0.08em]';
+
+              const inner = document.createElement('span');
+              inner.className = 'inline-block will-change-transform';
+              inner.textContent = token;
+
+              mask.appendChild(inner);
+              heading.appendChild(mask);
+              wordSpans.push(inner);
+            }
+          });
+
+          if (wordSpans.length === 0) return;
+
+          gsap.from(wordSpans, {
+            yPercent: 115,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.055,
+            ease: 'expo.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: heading,
+              start: 'top 90%',
+              once: true,
+            },
+          });
+        });
+
+        // 2. Motion: Entrance animations on scroll / load
+        const entranceTargets = Array.from(
+          document.querySelectorAll('main article, main .grid > a.group, main section > div.rounded-2xl')
+        ).filter((el) => (el as HTMLElement).offsetParent !== null);
+
+        entranceTargets.forEach((el, index) => {
+          inView(
+            el,
+            () => {
+              animate(
+                el,
+                { opacity: [0.01, 1], y: [20, 0] },
+                {
+                  duration: 0.55,
+                  delay: Math.min((index % 4) * 0.06, 0.18),
+                  ease: [0.16, 1, 0.3, 1],
+                }
+              );
+            },
+            { amount: 0.12 }
+          );
+        });
+
+        // 3. Motion: Tactile hover & press micro-interactions
+        const hoverCards = document.querySelectorAll('main article.group, main a.group');
+        hoverCards.forEach((card) => {
+          hover(card, (el) => {
+            animate(el, { y: -5, scale: 1.01 }, { duration: 0.22, ease: 'easeOut' });
+            return () => animate(el, { y: 0, scale: 1 }, { duration: 0.22, ease: 'easeOut' });
+          });
+        });
+
+        const interactivePills = document.querySelectorAll('main a.rounded-full, main button.rounded-full');
+        interactivePills.forEach((btn) => {
+          hover(btn, (el) => {
+            animate(el, { scale: 1.03 }, { duration: 0.18, ease: 'easeOut' });
+            return () => animate(el, { scale: 1 }, { duration: 0.18, ease: 'easeOut' });
+          });
+          press(btn, (el) => {
+            animate(el, { scale: 0.97 }, { duration: 0.1, ease: 'easeOut' });
+            return () => animate(el, { scale: 1 }, { duration: 0.15, ease: 'easeOut' });
+          });
+        });
+      }
+    </script>
   </body>
 </html>
