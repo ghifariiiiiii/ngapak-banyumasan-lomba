@@ -77,4 +77,45 @@ const categories = ['Semua', ...new Set(budayaData.map((b) => b.kategori))];
       });
     });
   });
+
+  // Bookmark toggle with localStorage persistence
+  const BOOKMARK_KEY = 'ngapak_budaya_bookmarks_v1';
+  let savedBookmarks: string[] = [];
+  try {
+    const raw = localStorage.getItem(BOOKMARK_KEY);
+    if (raw) savedBookmarks = JSON.parse(raw);
+  } catch {
+    savedBookmarks = [];
+  }
+
+  function updateBookmarkBtn(btn: Element, isSaved: boolean) {
+    const svg = btn.querySelector('svg');
+    btn.setAttribute('aria-pressed', String(isSaved));
+    if (isSaved) {
+      btn.classList.add('bg-primary', 'text-surface', 'border-primary');
+      btn.classList.remove('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'currentColor');
+    } else {
+      btn.classList.remove('bg-primary', 'text-surface', 'border-primary');
+      btn.classList.add('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'none');
+    }
+  }
+
+  document.querySelectorAll('.bookmark-budaya-btn').forEach((btn) => {
+    const id = btn.getAttribute('data-bookmark-id') || '';
+    updateBookmarkBtn(btn, savedBookmarks.includes(id));
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (savedBookmarks.includes(id)) {
+        savedBookmarks = savedBookmarks.filter((item) => item !== id);
+        updateBookmarkBtn(btn, false);
+      } else {
+        savedBookmarks.push(id);
+        updateBookmarkBtn(btn, true);
+      }
+      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(savedBookmarks));
+    });
+  });
 </script>

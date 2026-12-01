@@ -25,10 +25,18 @@ function isActive(href: string, current: string) {
       class="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <span
-        class="flex h-10 w-10 items-center justify-center rounded-full bg-primary font-display text-lg font-bold text-rice-paper transition-transform duration-200 group-hover:scale-105"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-200 group-hover:scale-105"
         aria-hidden="true"
       >
-        NP
+        <svg viewBox="0 0 64 64" fill="none" class="h-10 w-10 drop-shadow-xs">
+          <circle cx="32" cy="32" r="30" fill="#1b4d3e" stroke="#c89b3c" stroke-width="2.5" />
+          <circle cx="43" cy="21" r="6.5" fill="#c89b3c" />
+          <path d="M12 42L24 25L34 37L41 29L52 42H12Z" fill="#296d59" />
+          <path d="M15 43L29 19L43 43H15Z" fill="#faf8f5" fill-opacity="0.94" />
+          <path d="M29 19L35 43H43L29 19Z" fill="#e7dfd5" />
+          <path d="M11 45C18 41 25 49 32 45C39 41 46 49 53 45" stroke="#dfb55b" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M15 51C21 48 27 54 33 51C39 48 45 53 50 51" stroke="#faf8f5" stroke-width="2" stroke-linecap="round" stroke-opacity="0.85" />
+        </svg>
       </span>
       <div class="flex flex-col">
         <span class="font-display text-xl font-bold leading-tight text-primary">

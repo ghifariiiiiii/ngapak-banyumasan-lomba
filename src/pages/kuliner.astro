@@ -79,4 +79,44 @@ import kulinerData from '../data/kuliner.json';
       );
     });
   });
+
+  // Bookmark toggle with localStorage persistence
+  const KULINER_BOOKMARK_KEY = 'ngapak_kuliner_bookmarks_v1';
+  let savedKuliner: string[] = [];
+  try {
+    const raw = localStorage.getItem(KULINER_BOOKMARK_KEY);
+    if (raw) savedKuliner = JSON.parse(raw);
+  } catch {
+    savedKuliner = [];
+  }
+
+  function updateKulinerBookmark(btn: Element, isSaved: boolean) {
+    const svg = btn.querySelector('svg');
+    btn.setAttribute('aria-pressed', String(isSaved));
+    if (isSaved) {
+      btn.classList.add('bg-secondary', 'text-surface', 'border-secondary');
+      btn.classList.remove('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'currentColor');
+    } else {
+      btn.classList.remove('bg-secondary', 'text-surface', 'border-secondary');
+      btn.classList.add('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'none');
+    }
+  }
+
+  document.querySelectorAll('.bookmark-kuliner-btn').forEach((btn) => {
+    const id = btn.getAttribute('data-bookmark-id') || '';
+    updateKulinerBookmark(btn, savedKuliner.includes(id));
+
+    btn.addEventListener('click', () => {
+      if (savedKuliner.includes(id)) {
+        savedKuliner = savedKuliner.filter((item) => item !== id);
+        updateKulinerBookmark(btn, false);
+      } else {
+        savedKuliner.push(id);
+        updateKulinerBookmark(btn, true);
+      }
+      localStorage.setItem(KULINER_BOOKMARK_KEY, JSON.stringify(savedKuliner));
+    });
+  });
 </script>

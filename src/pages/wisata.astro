@@ -194,4 +194,44 @@ const filters = [
   window.addEventListener('ngapak:add-itinerary', ((e: CustomEvent) => {
     addItemToItinerary(e.detail);
   }) as EventListener);
+
+  // Bookmark toggle with localStorage persistence
+  const WISATA_BOOKMARK_KEY = 'ngapak_wisata_bookmarks_v1';
+  let savedWisata: string[] = [];
+  try {
+    const raw = localStorage.getItem(WISATA_BOOKMARK_KEY);
+    if (raw) savedWisata = JSON.parse(raw);
+  } catch {
+    savedWisata = [];
+  }
+
+  function updateWisataBookmark(btn: Element, isSaved: boolean) {
+    const svg = btn.querySelector('svg');
+    btn.setAttribute('aria-pressed', String(isSaved));
+    if (isSaved) {
+      btn.classList.add('bg-primary', 'text-surface', 'border-primary');
+      btn.classList.remove('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'currentColor');
+    } else {
+      btn.classList.remove('bg-primary', 'text-surface', 'border-primary');
+      btn.classList.add('bg-surface/95', 'text-charcoal');
+      if (svg) svg.setAttribute('fill', 'none');
+    }
+  }
+
+  document.querySelectorAll('.bookmark-wisata-btn').forEach((btn) => {
+    const id = btn.getAttribute('data-bookmark-id') || '';
+    updateWisataBookmark(btn, savedWisata.includes(id));
+
+    btn.addEventListener('click', () => {
+      if (savedWisata.includes(id)) {
+        savedWisata = savedWisata.filter((item) => item !== id);
+        updateWisataBookmark(btn, false);
+      } else {
+        savedWisata.push(id);
+        updateWisataBookmark(btn, true);
+      }
+      localStorage.setItem(WISATA_BOOKMARK_KEY, JSON.stringify(savedWisata));
+    });
+  });
 </script>
